@@ -32,7 +32,7 @@ import numpy as np
 import xarray as xr
 from PIL import Image
 
-from .config import LAYERS, OUTPUT_DIR
+from .config import DEMNAS_FILE, LAYERS, OUTPUT_DIR
 
 MS_KE_KNOT = 1.943844
 
@@ -50,21 +50,40 @@ MS_KE_KNOT = 1.943844
 
 # Kecepatan angin, knot. Dipakai gambar kecepatan, bukan animasinya. Tanpa alfa
 # sebab lapisan ini memang menutup penuh.
-PALET_ANGIN = [
-    (0,   (0x00, 0x30, 0x50)),
-    (5,   (0x2B, 0x83, 0xBA)),
-    (10,  (0x5A, 0xA8, 0xCF)),
-    (15,  (0xAB, 0xDD, 0xA4)),
-    (20,  (0x66, 0xBD, 0x63)),
-    (25,  (0xD9, 0xEF, 0x8B)),
-    (34,  (0xFE, 0xE0, 0x8B)),
-    (48,  (0xFD, 0xAE, 0x61)),
-    (64,  (0xF4, 0x6D, 0x43)),
-    (80,  (0xD7, 0x30, 0x27)),
-    (100, (0xA5, 0x00, 0x26)),
-    (120, (0x7A, 0x00, 0x77)),
+PALET_BANJIR = [
+    (0.0,   (0x35, 0xC8, 0x4A, 0)),
+    (15.0,  (0x35, 0xC8, 0x4A, 0)),
+    (25.0,  (0x8E, 0xD8, 0x2A, 185)),
+    (40.0,  (0xEA, 0xD8, 0x21, 225)),
+    (55.0,  (0xF5, 0xA9, 0x1E, 238)),
+    (70.0,  (0xF2, 0x70, 0x1C, 245)),
+    (85.0,  (0xE4, 0x23, 0x20, 250)),
+    (100.0, (0x8A, 0x29, 0xC8, 255)),
 ]
-
+PALET_TOPOGRAFI = [
+    (0.0,   (0x2B, 0x5C, 0x8F, 0)),
+    (20.0,  (0x2B, 0x5C, 0x8F, 210)),
+    (40.0,  (0x38, 0xA3, 0xA5, 220)),
+    (60.0,  (0x80, 0xED, 0x99, 225)),
+    (80.0,  (0xF9, 0xC7, 0x4F, 235)),
+    (100.0, (0xE6, 0x39, 0x46, 245)),
+]
+# Kecepatan angin, m/s (0-20 m/s agar variasi angin tropis/Sumbar kontras,
+# selaras 1:1 dengan LEGENDS.wind_surface & WIND_COLOR_SCALE di frontend/app.js).
+PALET_ANGIN = [
+    (0,  (0x2B, 0x83, 0xBA)),
+    (2,  (0x4D, 0xA6, 0xFF)),
+    (4,  (0x4E, 0xCD, 0xC4)),
+    (6,  (0x66, 0xBD, 0x63)),
+    (8,  (0xA6, 0xD9, 0x6A)),
+    (10, (0xD9, 0xEF, 0x8B)),
+    (12, (0xFE, 0xE0, 0x8B)),
+    (14, (0xFD, 0xAE, 0x61)),
+    (16, (0xF4, 0x6D, 0x43)),
+    (18, (0xD7, 0x30, 0x27)),
+    (20, (0xA5, 0x00, 0x26)),
+    (26, (0x7A, 0x00, 0x77)),
+]
 # Hujan per jam, mm/jam. Kering dibuat tembus pandang.
 PALET_HUJAN = [
     (0.0,  (0x14, 0x37, 0x8F,   0)),
@@ -115,79 +134,15 @@ PALET_SUHU = [
     (42,  (0x7D, 0x0D, 0x1A, 255)),
 ]
 
-# Kelembapan, persen. Coklat kering sampai biru lembap.
-PALET_KELEMBAPAN = [
-    (0,   (0x7A, 0x45, 0x0A, 255)),
-    (25,  (0xB9, 0x84, 0x3A, 255)),
-    (50,  (0x88, 0xB0, 0x55, 255)),
-    (70,  (0x35, 0x9A, 0x86, 255)),
-    (85,  (0x21, 0x6B, 0xB0, 255)),
-    (100, (0x12, 0x3F, 0x86, 255)),
-]
-
-# Tutupan awan, persen. Langit bersih tembus pandang, makin tertutup makin
-# gelap sampai biru donker. Sengaja BUKAN hitam, sebab hitam pekat di atas alas
-# gelap terbaca sebagai lubang di peta, bukan sebagai awan tebal.
-PALET_AWAN = [
-    (0,   (0xFC, 0xFF, 0xA4,   0)),
-    (10,  (0xF9, 0xDC, 0x5C, 120)),
-    (20,  (0xFC, 0xAC, 0x1C, 170)),
-    (30,  (0xF4, 0x80, 0x2A, 200)),
-    (40,  (0xE0, 0x5A, 0x41, 220)),
-    (50,  (0xC2, 0x41, 0x5C, 230)),
-    (60,  (0x9C, 0x32, 0x73, 235)),
-    (70,  (0x75, 0x24, 0x8A, 238)),
-    (80,  (0x4F, 0x1E, 0x8C, 240)),
-    (90,  (0x2E, 0x1C, 0x7D, 242)),
-    (100, (0x0F, 0x1A, 0x5E, 245)),
-]
-
-# Tekanan muka laut, hPa. Rendah ungu, tinggi merah.
-PALET_TEKANAN = [
-    (980,  (0x5E, 0x3C, 0x99, 255)),
-    (995,  (0x35, 0x6B, 0xC4, 255)),
-    (1005, (0x7D, 0xC8, 0xD8, 255)),
-    (1013, (0xF0, 0xF0, 0xE0, 255)),
-    (1020, (0xF4, 0xC0, 0x60, 255)),
-    (1030, (0xE0, 0x5A, 0x3A, 255)),
-]
-
-# CAPE, J/kg. Bahan bakar badai. Di bawah 500 dianggap lemah dan dibuat tembus
-# pandang supaya yang berwarna memang yang pantas diperhatikan.
-PALET_CAPE = [
-    (0,    (0x14, 0x37, 0x8F,   0)),
-    (500,  (0x2F, 0x9E, 0x7A,   0)),
-    (1000, (0x5A, 0xC8, 0x6A, 150)),
-    (1800, (0xEA, 0xD8, 0x21, 195)),
-    (2600, (0xF5, 0xA9, 0x1E, 216)),
-    (3400, (0xE4, 0x23, 0x20, 232)),
-    (4200, (0x8A, 0x29, 0xC8, 246)),
-]
-
-# CIN, J/kg. Penahan naiknya udara, nilainya NEGATIF, nol berarti tanpa
-# penahan. Titik hentinya tetap disusun menaik sebab interpolasinya menuntut
-# begitu, jadi yang paling minus ada di baris pertama.
-PALET_CIN = [
-    (-400, (0x4A, 0x0D, 0x67, 246)),
-    (-200, (0x8A, 0x29, 0xC8, 232)),
-    (-100, (0xE4, 0x23, 0x20, 216)),
-    (-50,  (0xF5, 0xA9, 0x1E, 195)),
-    (-25,  (0xEA, 0xD8, 0x21, 150)),
-    (-10,  (0x5A, 0xC8, 0x6A,   0)),
-    (0,    (0x14, 0x37, 0x8F,   0)),
-]
 
 # Daftar palet per parameter. Parameter baru wajib didaftarkan di sini, kalau
 # tidak olah_lapisan() berhenti dengan pesan yang menyebut nama parameternya.
 PALET = {
+    "potensi_banjir": PALET_BANJIR,
+    "kerentanan_medan": PALET_TOPOGRAFI,
     "rain_surface": PALET_HUJAN,
     "rain_accum_surface": PALET_HUJAN_HARIAN,
     "temp_surface": PALET_SUHU,
-    "humidity_surface": PALET_KELEMBAPAN,
-    "cloud_surface": PALET_AWAN,
-    "pressure_surface": PALET_TEKANAN,
-    "storm_potential": PALET_CAPE,
-    "cin_surface": PALET_CIN,
 }
 
 
@@ -358,10 +313,11 @@ def olah_angin(berkas_grib: Path, kunci: str, run: dt.datetime, fstep: int,
     velocity = folder / f"{nama}_velocity.json"
 
     kemas_vektor_png(u, v, lapisan["unscale"], png_data)
-    knot = np.sqrt(u ** 2 + v ** 2) * MS_KE_KNOT
-    simpan_gambar(ke_warna(np.nan_to_num(knot), PALET_ANGIN), gambar)
+    kecepatan_ms = np.sqrt(u ** 2 + v ** 2)
+    simpan_gambar(ke_warna(np.nan_to_num(kecepatan_ms), PALET_ANGIN), gambar)
     tulis_velocity_json(u, v, kisi, run, fstep, velocity)
 
+    maks_ms = float(np.nanmax(kecepatan_ms))
     keterangan = _keterangan_dasar(kunci, run, fstep, kisi)
     keterangan.update({
         "unscale": lapisan["unscale"],
@@ -369,7 +325,8 @@ def olah_angin(berkas_grib: Path, kunci: str, run: dt.datetime, fstep: int,
         "data_image": png_data.name,
         "preview_image": gambar.name,
         "velocity_json": velocity.name,
-        "speed_knots_max": round(float(np.nanmax(knot)), 1),
+        "speed_ms_max": round(maks_ms, 1),
+        "speed_knots_max": round(maks_ms * MS_KE_KNOT, 1),
     })
     (folder / f"{nama}.json").write_text(json.dumps(keterangan, indent=2))
     return keterangan
@@ -389,7 +346,8 @@ def olah_skalar(berkas_grib: Path, kunci: str, run: dt.datetime, fstep: int,
 
 def tulis_bingkai_skalar(nilai: np.ndarray, kisi: dict, kunci: str, run: dt.datetime,
                          valid: dt.datetime, akhiran: str,
-                         folder: Path = OUTPUT_DIR, tambahan: dict | None = None) -> dict:
+                         folder: Path = OUTPUT_DIR, tambahan: dict | None = None,
+                         perbesar: int = 4) -> dict:
     """Gambar dan tulis keterangan untuk array skalar yang nilainya sudah siap.
 
     Dipakai dua jalur, bingkai biasa dari satu GRIB, dan akumulasi hujan harian
@@ -401,7 +359,7 @@ def tulis_bingkai_skalar(nilai: np.ndarray, kisi: dict, kunci: str, run: dt.date
 
     nama = f"{kunci}_{run:%Y%m%d_%H}_{akhiran}"
     gambar = folder / f"{nama}_preview.webp"
-    simpan_gambar(ke_warna(nilai, palet), gambar)
+    simpan_gambar(ke_warna(nilai, palet), gambar, perbesar=perbesar)
 
     fstep = int((valid - run).total_seconds() // 3600)
     keterangan = _keterangan_dasar(kunci, run, fstep, kisi)
@@ -415,3 +373,102 @@ def tulis_bingkai_skalar(nilai: np.ndarray, kisi: dict, kunci: str, run: dt.date
         keterangan.update(tambahan)
     (folder / f"{nama}.json").write_text(json.dumps(keterangan, indent=2))
     return keterangan
+
+_DEMNAS_CACHE = None
+
+
+def muat_demnas_sumbar():
+    global _DEMNAS_CACHE
+    if _DEMNAS_CACHE is None:
+        if not DEMNAS_FILE.exists():
+            raise FileNotFoundError(f"Berkas DEMNAS tidak ditemukan: {DEMNAS_FILE}")
+        npz = np.load(DEMNAS_FILE)
+        kerentanan = npz["kerentanan"].astype("float32")
+        lats = npz["lats"].astype("float64")
+        lons = npz["lons"].astype("float64")
+        if lats[0] < lats[-1]:
+            lats = lats[::-1]
+            kerentanan = kerentanan[::-1, :]
+        if lons[0] > lons[-1]:
+            lons = lons[::-1]
+            kerentanan = kerentanan[:, ::-1]
+        _DEMNAS_CACHE = (kerentanan, lats, lons)
+    return _DEMNAS_CACHE
+
+
+def _interpolasi_bilinear(nilai_gfs: np.ndarray, kisi: dict,
+                          target_lats: np.ndarray, target_lons: np.ndarray) -> np.ndarray:
+    ny, nx = nilai_gfs.shape
+    dx = (kisi["east"] - kisi["west"]) / max(1, nx - 1)
+    dy = (kisi["north"] - kisi["south"]) / max(1, ny - 1)
+    fx = np.clip((target_lons - kisi["west"]) / dx, 0.0, nx - 1.0001)
+    fy = np.clip((kisi["north"] - target_lats) / dy, 0.0, ny - 1.0001)
+    x0, y0 = np.floor(fx).astype(np.int32), np.floor(fy).astype(np.int32)
+    x1, y1 = np.minimum(x0 + 1, nx - 1), np.minimum(y0 + 1, ny - 1)
+    wx, wy = (fx - x0)[None, :], (fy - y0)[:, None]
+    return (
+        nilai_gfs[np.ix_(y0, x0)] * (1.0 - wx) * (1.0 - wy)
+        + nilai_gfs[np.ix_(y0, x1)] * wx * (1.0 - wy)
+        + nilai_gfs[np.ix_(y1, x0)] * (1.0 - wx) * wy
+        + nilai_gfs[np.ix_(y1, x1)] * wx * wy
+    ).astype("float32")
+
+
+def hitung_potensi_banjir_sumbar(hujan_24j: np.ndarray, kisi: dict) -> tuple[np.ndarray, dict]:
+    kerentanan, dem_lats, dem_lons = muat_demnas_sumbar()
+    hujan_sumbar = _interpolasi_bilinear(hujan_24j, kisi, dem_lats, dem_lons)
+    faktor_hujan = np.interp(
+        hujan_sumbar,
+        [0.0, 20.0, 50.0, 100.0, 150.0],
+        [0.0, 0.0,  0.30, 0.75,  1.0],
+    ).astype("float32")
+    indeks_sumbar = 100.0 * faktor_hujan * np.power(np.clip(kerentanan, 0.0, 1.0), 0.85)
+
+    res_kanvas = 0.02
+    nx_k = int(round((kisi["east"] - kisi["west"]) / res_kanvas)) + 1
+    ny_k = int(round((kisi["north"] - kisi["south"]) / res_kanvas)) + 1
+    kanvas = np.full((ny_k, nx_k), np.nan, dtype="float32")
+    kanvas_lons = np.linspace(kisi["west"], kisi["east"], nx_k)
+    kanvas_lats = np.linspace(kisi["north"], kisi["south"], ny_k)
+
+    ix_mask = np.where((kanvas_lons >= dem_lons[0]) & (kanvas_lons <= dem_lons[-1]))[0]
+    iy_mask = np.where((kanvas_lats <= dem_lats[0]) & (kanvas_lats >= dem_lats[-1]))[0]
+    dx_dem = (dem_lons[-1] - dem_lons[0]) / max(1, len(dem_lons) - 1)
+    dy_dem = (dem_lats[0] - dem_lats[-1]) / max(1, len(dem_lats) - 1)
+    src_x = np.clip(np.round((kanvas_lons[ix_mask] - dem_lons[0]) / dx_dem).astype(int), 0, len(dem_lons) - 1)
+    src_y = np.clip(np.round((dem_lats[0] - kanvas_lats[iy_mask]) / dy_dem).astype(int), 0, len(dem_lats) - 1)
+    kanvas[np.ix_(iy_mask, ix_mask)] = indeks_sumbar[np.ix_(src_y, src_x)]
+
+    kisi_halus = {
+        "west": kisi["west"], "east": kisi["east"],
+        "south": kisi["south"], "north": kisi["north"],
+        "width": nx_k, "height": ny_k,
+    }
+    return kanvas, kisi_halus
+
+
+def hitung_kerentanan_medan_sumbar(kisi: dict) -> tuple[np.ndarray, dict]:
+    kerentanan, dem_lats, dem_lons = muat_demnas_sumbar()
+    skor_persen = np.clip(kerentanan, 0.0, 1.0) * 100.0
+
+    res_kanvas = 0.02
+    nx_k = int(round((kisi["east"] - kisi["west"]) / res_kanvas)) + 1
+    ny_k = int(round((kisi["north"] - kisi["south"]) / res_kanvas)) + 1
+    kanvas = np.full((ny_k, nx_k), np.nan, dtype="float32")
+    kanvas_lons = np.linspace(kisi["west"], kisi["east"], nx_k)
+    kanvas_lats = np.linspace(kisi["north"], kisi["south"], ny_k)
+
+    ix_mask = np.where((kanvas_lons >= dem_lons[0]) & (kanvas_lons <= dem_lons[-1]))[0]
+    iy_mask = np.where((kanvas_lats <= dem_lats[0]) & (kanvas_lats >= dem_lats[-1]))[0]
+    dx_dem = (dem_lons[-1] - dem_lons[0]) / max(1, len(dem_lons) - 1)
+    dy_dem = (dem_lats[0] - dem_lats[-1]) / max(1, len(dem_lats) - 1)
+    src_x = np.clip(np.round((kanvas_lons[ix_mask] - dem_lons[0]) / dx_dem).astype(int), 0, len(dem_lons) - 1)
+    src_y = np.clip(np.round((dem_lats[0] - kanvas_lats[iy_mask]) / dy_dem).astype(int), 0, len(dem_lats) - 1)
+    kanvas[np.ix_(iy_mask, ix_mask)] = skor_persen[np.ix_(src_y, src_x)]
+
+    kisi_halus = {
+        "west": kisi["west"], "east": kisi["east"],
+        "south": kisi["south"], "north": kisi["north"],
+        "width": nx_k, "height": ny_k,
+    }
+    return kanvas, kisi_halus

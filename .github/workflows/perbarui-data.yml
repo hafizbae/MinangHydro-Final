@@ -1,35 +1,24 @@
-# Memperbarui data cuaca lalu menerbitkannya ke GitHub Pages.
-#
-# Keluaran pipeline TIDAK pernah di-commit. Hasilnya dibungkus jadi artifact
-# lalu diterbitkan langsung oleh Pages. Akibatnya riwayat repo tidak tumbuh
-# walau data ditulis ulang empat kali sehari, dan `git clone` tetap ringan.
-#
-# SEBELUM alur kerja ini berguna, Pages harus disetel sekali di repo.
-#   Settings, Pages, Source, pilih GitHub Actions.
-# Kalau Source masih "Deploy from a branch", langkah terbit akan gagal.
-#
-# CATATAN, GitHub mematikan sendiri alur kerja berjadwal kalau repo tidak
-# disentuh selama 60 hari. Kalau suatu hari datanya berhenti diperbarui tanpa
-# ada yang gagal, periksa itu lebih dulu.
 name: Perbarui data
 
 on:
-  # GFS terbit sekitar 5 jam sesudah jam runnya, dan runnya 00, 06, 12, 18 UTC.
-  # Jadwal ini menunggu sampai lewat jeda itu. Angkanya harus tetap sejalan
-  # dengan availability_lag_hours di backend/pipeline/config.py.
+  # GFS terbit sekitar 5 jam sesudah jam runnya (00, 06, 12, 18 UTC).
   schedule:
     - cron: "15 5,11,17,23 * * *"
-  # Tombol jalankan manual di tab Actions. Dipakai waktu tidak mau menunggu
-  # jadwal, misalnya sesudah mengubah parameter.
+  # Jalankan manual di tab Actions. Isi backfill_days (mis. 30) hanya sekali
+  # saat mengisi awal arsip historis.
   workflow_dispatch:
+    inputs:
+      backfill_days:
+        description: "Isi ulang N hari historis (kosongkan = mode harian)"
+        required: false
+        type: string
+        default: ""
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
-# Satu penerbitan pada satu waktu. cancel-in-progress sengaja false supaya
-# penerbitan yang sedang jalan tidak dipotong di tengah.
 concurrency:
   group: pages
   cancel-in-progress: false
@@ -49,11 +38,49 @@ jobs:
       - name: Pasang kebutuhan
         run: python -m pip install -r backend/requirements.txt
 
-      - name: Jalankan pipeline
+      - name: Pulihkan arsip dari branch data-arsip
+        run: |
+          mkdir -p frontend/data/output
+          if git fetch --depth 1 origin data-arsip 2>/dev/null; then
+            git archive FETCH_HEAD | tar -x -C frontend/data/output/
+            echo "Arsip berhasil dipulihkan dari data-arsip."
+          else
+            echo "Branch data-arsip belum ada, mulai dari kosong."
+          fi
+
+      - name: Jalankan pipeline prakiraan
         run: python -m backend.pipeline.run
 
-      # Yang diunggah SELURUH folder frontend, sebab di dalamnya sudah ada
-      # data/output hasil langkah di atas.
+      - name: Perbarui arsip prakiraan & historis
+        env:
+          BACKFILL_DAYS: ${{ inputs.backfill_days }}
+        run: |
+          if [[ "$BACKFILL_DAYS" =~ ^[0-9]+$ ]] && [ "$BACKFILL_DAYS" -gt 0 ]; then
+            echo "Mode backfill: $BACKFILL_DAYS hari ke belakang"
+            python -m backend.pipeline.arsip --backfill-days "$BACKFILL_DAYS"
+          else
+            python -m backend.pipeline.arsip
+          fi
+
+      - name: Simpan arsip ke branch data-arsip
+        run: |
+          STAGE=/tmp/arsip_out
+          rm -rf "$STAGE" && mkdir -p "$STAGE"
+          [ -d frontend/data/output/gfs_arsip ] && cp -r frontend/data/output/gfs_arsip "$STAGE/"
+          [ -d frontend/data/output/gfs_hist ] && cp -r frontend/data/output/gfs_hist "$STAGE/"
+          if [ -z "$(ls -A "$STAGE")" ]; then
+            echo "Tidak ada data arsip untuk disimpan."
+            exit 0
+          fi
+          cd "$STAGE"
+          git init -b data-arsip
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Snapshot arsip GFS $(date -u +'%Y-%m-%d %H:%MZ')"
+          git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          git push --force origin data-arsip
+
       - uses: actions/upload-pages-artifact@v3
         with:
           path: frontend

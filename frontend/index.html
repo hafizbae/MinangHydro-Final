@@ -1,9 +1,10 @@
 <!DOCTYPE html>
 <html lang="id">
+<script src="intro.js"></script>
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
-  <title>Template Praktikum</title>
+  <title>MINANGHYDRO</title>
   <meta name="description" content="Peta cuaca interaktif Indonesia: angin, hujan, suhu, kelembapan, awan, dan tekanan dari model GFS. Klik lokasimu untuk prakiraan detail per jam." />
   <link rel="icon" type="image/png" href="favicon.png" />
   <!-- Open Graph / kartu preview saat link dibagikan.
@@ -14,13 +15,13 @@
        yang menunjuk ke sana juga membuat kartu pratinjaunya bergantung
        pada repo lama tetap hidup. -->
   <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="Template Praktikum" />
-  <meta property="og:title" content="Template Praktikum" />
+  <meta property="og:site_name" content="MINANGHYDRO" />
+  <meta property="og:title" content="MINANGHYDRO" />
   <meta property="og:description" content="Angin, hujan, suhu, awan, dan tekanan untuk seluruh Indonesia. Klik lokasimu untuk prakiraan detail per jam." />
   <meta property="og:image:width" content="1400" />
   <meta property="og:image:height" content="875" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Template Praktikum" />
+  <meta name="twitter:title" content="MINANGHYDRO" />
   <meta name="twitter:description" content="Angin, hujan, suhu, awan, dan tekanan untuk seluruh Indonesia. Klik lokasimu untuk prakiraan detail per jam." />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet-velocity@1.7.0/dist/leaflet-velocity.css" />
@@ -97,18 +98,44 @@
             <span id="par-badge-text"></span>
           </div>
         </div>
+    
+        <!-- Logo MinangHydro tengah-atas (gaya Windy) -->
+        <svg class="logo-tengah" viewBox="380 360 1288 1320" role="img" aria-label="MinangHydro">
+         <defs>
+           <clipPath id="mh-logo-pin-clip">
+            <path d="M 1327.1 1015.3 L 1024 1390 L 720.9 1015.3 A 390 390 0 1 1 1327.1 1015.3 Z" />
+           </clipPath>
+         </defs>
+         <g transform="translate(1024 995) scale(0.88) translate(-1024 -995)">
+         <!-- Tiang & gonjong samping -->
+         <rect x="824" y="876" width="32" height="122" fill="#25A1D8" />
+         <rect x="1192" y="876" width="32" height="182" fill="#25A1D8" />
+         <path fill="#25A1D8" d="M 730 882 Q 785 785 776 592 Q 852 722 976 742 L 970 766 Q 866 738 800 650 Q 804 776 778 854 L 892 854 L 892 882 Z" />
+         <path fill="#25A1D8" d="M 1318 882 Q 1263 785 1272 592 Q 1196 722 1072 742 L 1078 766 Q 1182 738 1248 650 Q 1244 776 1270 854 L 1156 854 L 1156 882 Z" />
+         <!-- Gonjong tengah -->
+         <path fill="#21CFC0" d="M 882 882 Q 992 742 1024 520 Q 1056 742 1166 882 L 1132 882 Q 1042 758 1024 612 Q 1006 758 916 882 Z" />
+         <!-- Dua ombak -->
+         <g clip-path="url(#mh-logo-pin-clip)">
+           <path d="M 620 1042 C 760 946, 910 950, 1024 1014 C 1138 1078, 1288 1068, 1428 960"
+                 fill="none" stroke="#25A1D8" stroke-width="44" stroke-linecap="round" />
+           <path d="M 620 1146 C 760 1050, 910 1054, 1024 1118 C 1138 1182, 1288 1172, 1428 1064"
+                 fill="none" stroke="#25A1D8" stroke-width="44" stroke-linecap="round" />
+         </g>
+         <!-- Outline pin & titik oranye -->
+         <path d="M 1383 617.6 A 390 390 0 0 1 1327.1 1015.3 L 1024 1390 L 720.9 1015.3 A 390 390 0 0 1 1247.7 450.5"
+               fill="none" stroke="#1576A6" stroke-width="56" stroke-linecap="butt" stroke-linejoin="miter" />
+         <circle cx="1327" cy="525" r="76" fill="#F3A317" />
+         <!-- Teks MinangHydro -->
+         <text x="1024" y="1552" text-anchor="middle"
+               font-family="system-ui, -apple-system, 'Segoe UI', sans-serif"
+               font-size="140" font-weight="800" letter-spacing="-2">
+           <tspan fill="#FFFFFF">Minang</tspan><tspan fill="#25A1D8">Hydro</tspan>
+         </text>
+         </g>
+        </svg>        
 
         <div class="ident">
-          <div class="brand-row">
-            <div class="panel brand">
-              <img class="itera-logo" src="img/logo-itera.png" width="217" height="263" alt="Institut Teknologi Sumatera" />
-              <span class="itera-pisah" aria-hidden="true"></span>
-              <div class="brand-text">
-                <strong>Template Praktikum</strong>
-              </div>
-            </div>
-          </div>
-
+          
           <!-- Wadah catatan siklon + ITCZ. Keduanya mengalir dalam kolom flex agar
                saat satu banner memuai (dropdown), yang lain terdorong turun.
                Desktop: absolute (mengambang tengah-atas). HP: mengalir di bawah brand. -->
@@ -148,14 +175,11 @@
               <button class="layer-btn" data-layer="wind_surface" data-tip="Angin">
                 <span class="material-symbols-outlined">air</span> <span class="lb-txt">Angin</span>
               </button>
+              <button class="layer-btn" data-layer="potensi_banjir" data-tip="Potensi Banjir"><span class="material-symbols-outlined">flood</span> <span class="lb-txt">Potensi Banjir</span></button>
+              <button class="layer-btn" data-layer="kerentanan_medan" data-tip="Topografi Sumbar"><span class="material-symbols-outlined">terrain</span> <span class="lb-txt">Topografi Sumbar</span></button>
               <button class="layer-btn active" data-layer="rain_surface" data-tip="Hujan"><span class="material-symbols-outlined">rainy</span> <span class="lb-txt">Hujan</span></button>
               <button class="layer-btn" data-layer="rain_accum_surface" data-tip="Akum. Hujan 24J"><span class="material-symbols-outlined">water_drop</span> <span class="lb-txt">Akum. Hujan 24J</span></button>
               <button class="layer-btn" data-layer="temp_surface" data-tip="Suhu"><span class="material-symbols-outlined">thermostat</span> <span class="lb-txt">Suhu</span></button>
-              <button class="layer-btn" data-layer="humidity_surface" data-tip="Kelembapan"><span class="material-symbols-outlined">humidity_percentage</span> <span class="lb-txt">Kelembapan</span></button>
-              <button class="layer-btn" data-layer="cloud_surface" data-tip="Awan"><span class="material-symbols-outlined">cloud</span> <span class="lb-txt">Tutupan Awan</span></button>
-              <button class="layer-btn" data-layer="pressure_surface" data-tip="Tekanan"><span class="material-symbols-outlined">speed</span> <span class="lb-txt">Tekanan</span></button>
-              <button class="layer-btn" data-layer="storm_potential" data-tip="Convective Available Potential Energy, bahan bakar badai"><span class="material-symbols-outlined">thunderstorm</span> <span class="lb-txt">CAPE</span></button>
-              <button class="layer-btn" data-layer="cin_surface" data-tip="Convective Inhibition, penahan naiknya udara"><span class="material-symbols-outlined">shield</span> <span class="lb-txt">CIN</span></button>
             </div>
             <!-- Buka-tutup panel kiri (Parameter + Model). Menempel di sisi kontainer
                  Parameter, sejajar tengahnya. Desktop saja; di HP sudah ada dropdown. -->
@@ -192,6 +216,13 @@
                     <span class="material-symbols-outlined">arrow_drop_down</span>
                   </div>
                 </div>
+                <div class="field" id="arsip-field">
+                  <div class="label-caps">DATA / ARSIP</div>
+                  <div class="select-wrap">
+                    <select id="arsip-select"></select>
+                    <span class="material-symbols-outlined">arrow_drop_down</span>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -218,10 +249,6 @@
                 <input id="search-input" type="text" placeholder="Cari kota atau kabupaten" autocomplete="off" />
                 <div id="search-results" class="search-results"></div>
               </div>
-            </div>
-            <div class="lang">
-              <button class="active">ID</button>
-              <button disabled title="Segera">EN</button>
             </div>
           </div>
           <!-- Layar penuh, sejajar di kiri tombol zoom. Tanpa label,
@@ -282,7 +309,7 @@
             </div>
           </div>
           <div class="legend-panel">
-            <div class="legend-head mono" id="legend-head">KNOTS</div>
+            <div class="legend-head mono" id="legend-head">m/s</div>
             <div class="legend" id="legend-cells"></div>
           </div>
         </div>

@@ -194,7 +194,11 @@ const EMBED = new URLSearchParams(location.search).get("embed") === "1";
    ada sumber cadangan dan tidak ada server lain. Kalau katalognya belum ada,
    situs masuk mode kosong, dan itu memang keadaan awal sebelum pipeline
    pernah dijalankan. */
-let DATA_BASE = MODEL.base;
+const _ap = new URLSearchParams(location.search).get("arsip") || "";
+const ARSIP_ID = (_ap === "hist" || /^\d{4}-\d{2}-\d{2}$/.test(_ap)) ? _ap : "";
+let DATA_BASE = ARSIP_ID === "hist"
+  ? "data/output/gfs_hist/"
+  : (ARSIP_ID ? `data/output/gfs_arsip/${ARSIP_ID}/` : MODEL.base);
 const MODEL_GLOBAL = "gfs";
 /* Sumber cadangan DIBUANG untuk template praktikum. Dibiarkan ada sebagai
    string kosong supaya sisa cabang `if (DATA_CADANGAN && ...)` di kode lama
@@ -212,7 +216,7 @@ let katalogMendarat = null;
    Jawaban HTTP apa pun TIDAK diulang, 404 dan 500 itu bukan soal jaringan. */
 async function ambilKatalog() {
   let res;
-  try { res = await fetchUlang(MODEL.base + "catalog.json", { cache: "no-store" }); }
+  try { res = await fetchUlang(DATA_BASE + "catalog.json", { cache: "no-store" }); }
   catch (e) { return null; }                 // jaringan mati, dua kali
   if (!res.ok) return res.status === 404 ? null : res;
   katalogMendarat = res.headers.get("last-modified");
@@ -280,14 +284,85 @@ const ANOM_TIMURAN = [
 ];
 
 
+const MS_KE_KNOT = 1.943844;
+let windUnit = (() => {
+  try { return localStorage.getItem("windUnit") === "ms" ? "ms" : "kt"; }
+  catch (e) { return "kt"; }
+})();
 
+// Konversi label batas legenda dari kt ke m/s (1:1 dengan warna PALET_ANGIN backend)
+function labelAngin(labelKt) {
+  if (windUnit !== "ms") return labelKt;
+  const plus = labelKt.endsWith("+");
+  const val = parseFloat(labelKt) / MS_KE_KNOT;
+  return (val < 10 ? val.toFixed(1) : String(Math.round(val))) + (plus ? "+" : "");
+}
+
+function windUnitToggleHTML(prefix) {
+  return `${prefix}<span class="wu-toggle" role="group" aria-label="Satuan angin">`
+    + `<button type="button" class="wu-btn${windUnit === "kt" ? " active" : ""}" data-wu="kt">kt</button>`
+    + `<button type="button" class="wu-btn${windUnit === "ms" ? " active" : ""}" data-wu="ms">m/s</button>`
+    + `</span>`;
+}
+
+function setWindUnit(u) {
+  const baru = u === "ms" ? "ms" : "kt";
+  if (baru === windUnit) return;
+  windUnit = baru;
+  try { localStorage.setItem("windUnit", baru); } catch (e) {}
+  if (typeof CITY_UNIT !== "undefined" && CITY_UNIT.wind_surface) {
+    CITY_UNIT.wind_surface = baru === "ms" ? { u: "m/s", d: 1 } : { u: "kt", d: 0 };
+  }
+  renderLegend(activeLayer);
+  // Recreate velocityLayer agar speedUnit ikut berubah (data diambil dari dataCache)
+  if (velocityLayer) { map.removeLayer(velocityLayer); velocityLayer = null; }
+  if (frames[current]) showFrame(current);
+}
+
+document.addEventListener("click", (e) => {
+  const btn = e.target.closest(".wu-btn[data-wu]");
+  if (btn) setWindUnit(btn.dataset.wu);
+});
 
 const LEGENDS = {
-    wind_surface: {
-    head: "KNOTS",
-    cells: [["5", "#2b83ba", 1], ["10", "#5aa8cf", 0], ["15", "#abdda4", 0], ["20", "#66bd63", 0],
-            ["25", "#d9ef8b", 0], ["34", "#fee08b", 0], ["48", "#fdae61", 0], ["64", "#f46d43", 1],
-            ["80", "#d73027", 1], ["100+", "#a50026", 1]],
+potensi_banjir: {
+    head: "Potensi (%)",
+    cells: [
+      ["0", "transparent", 0],
+      ["25", "#8ed82a", 0],
+      ["40", "#ead821", 0],
+      ["55", "#f5a91e", 0],
+      ["70", "#f2701c", 1],
+      ["85", "#e42320", 1],
+      ["100", "#8a29c8", 1],
+    ],
+  },
+kerentanan_medan: {
+    head: "Topografi",
+    words: true,
+    cells: [
+      ["Curam", "#2b5c8f", 1],
+      ["Bukit", "#38a3a5", 0],
+      ["Landai", "#80ed99", 0],
+      ["Dataran", "#f9c74f", 0],
+      ["Cekungan", "#e63946", 1],
+    ],
+  },
+  wind_surface: {
+    head: "m/s",
+    cells: [
+      ["2", "#2b83ba", 1],
+      ["4", "#4da6ff", 0],
+      ["6", "#4ecdc4", 0],
+      ["8", "#66bd63", 0],
+      ["10", "#a6d96a", 0],
+      ["12", "#d9ef8b", 0],
+      ["14", "#fee08b", 0],
+      ["16", "#fdae61", 0],
+      ["18", "#f46d43", 1],
+      ["20", "#d73027", 1],
+      ["20+", "#a50026", 1],
+    ],
   },
   rain_surface: {
     head: "mm",
@@ -330,75 +405,22 @@ const LEGENDS = {
     cells: [["0", "#2450b4", 1], ["8", "#4a97dc", 1], ["16", "#cfe4f2", 0], ["22", "#ffe08a", 0],
             ["28", "#fbaa4a", 0], ["32", "#ee7233", 0], ["36", "#d43325", 1], ["42", "#7d0d1a", 1]],
   },
-  /* KELEMBAPAN, tabelnya DISAMAKAN dengan suite WRF Python milik Will
-     Hatheway, 20 Okt 2026. Divergen cokelat ke hijau, sisi kering dari BrBG
-     ColorBrewer dan sisi basah dari PiYG, netral #f5f5f5 di tengah.
-
-     Dari sebelas paletnya yang diadu dengan data domain kita, cuma yang ini
-     yang rentangnya memang pas, 9 dari 10 sel terpakai. Yang lain ujungnya
-     di luar jangkauan tropis.
-
-     Angkanya WAJIB sama dengan _HUM_SCALE di backend/pipeline/process.py,
-     DAN dengan yang dipakai backend di server. Lihat catatan di dokumen
-     untuk backend, sebab merekalah yang merender gambarnya. */
-  humidity_surface: {
-    head: "%",
-    cells: [["0", "#8c510a", 1], ["10", "#bf812d", 1], ["20", "#dfc27d", 0],
-            ["30", "#f6e8c3", 0], ["40", "#f5f5f5", 0], ["50", "#e6f5d0", 0],
-            ["60", "#b8e186", 0], ["70", "#7fbc41", 0], ["80", "#4d9221", 1],
-            ["90", "#3d741a", 1]],
-  },
-  // Inferno dibalik. Angkanya WAJIB sama dengan _CLOUD_SCALE di process.py.
-  // Sel 0% sengaja "transparent": dirender jadi kotak-kotak catur, bukan warna,
-  // supaya jelas artinya TIDAK ADA awan dan peta di bawahnya tembus.
-  cloud_surface: {
-    head: "%",
-    cells: [["0", "transparent", 0], ["10", "#f9dc5c", 0], ["20", "#fcac1c", 0],
-            ["30", "#f4802a", 0], ["40", "#e05a41", 1], ["50", "#c2415c", 1],
-            ["60", "#9c3273", 1], ["70", "#75248a", 1], ["80", "#4f1e8c", 1],
-            ["90", "#2e1c7d", 1], ["100", "#0f1a5e", 1]],
-  },
-  pressure_surface: {
-    head: "hPa",
-    cells: [["980", "#5e3c99", 1], ["995", "#356bc4", 1], ["1005", "#7dc8d8", 0], ["1013", "#f0f0e0", 0],
-            ["1020", "#f4c060", 0], ["1030", "#e05a3a", 1]],
-  },
-  // CAPE & CIN pakai ANGKA MENTAH J/kg. Ambangnya persis _CAPE_SCALE / _CIN_SCALE
-  // di process.py, jadi warna di legenda selalu sama dengan warna di peta.
-  storm_potential: {
-    head: "CAPE, J/kg",
-    cells: [["500", "#2f9e7a", 0], ["1000", "#5ac86a", 0], ["1800", "#ead821", 0],
-            ["2600", "#f5a91e", 0], ["3400", "#e42320", 1], ["4200", "#8a29c8", 1]],
-  },
-  // CIN nilainya NEGATIF. Makin minus makin tebal tutupnya, makin sulit badai
-  // terbentuk walau CAPE besar. Urutan sel dibuat dari tipis ke tebal.
-  cin_surface: {
-    head: "CIN, J/kg",
-    cells: [["-10", "#5ac86a", 0], ["-25", "#ead821", 0], ["-50", "#f5a91e", 0],
-            ["-100", "#e42320", 1], ["-200", "#8a29c8", 1], ["-400", "#4a0d67", 1]],
-  },
-  // --- Level stratosfer 70 hPa ---
 };
 
 
 // Tema per-layer: "dark" = latar peta gelap (overlay putih); "light" = latar
 // terang (overlay gelap). Menentukan label/batas/partikel.
 const LAYER_THEME = {
-  wind_surface: "dark", rain_surface: "dark", rain_accum_surface: "dark",
-  temp_surface: "dark", humidity_surface: "dark", cloud_surface: "dark", pressure_surface: "dark",
-  storm_potential: "dark", cin_surface: "dark",
+  wind_surface: "dark",
+  rain_surface: "dark",
+  rain_accum_surface: "dark",
+  temp_surface: "dark",
+  potensi_banjir: "dark",
+  kerentanan_medan: "dark",
 };
-
 // Override warna border batas administrasi per-layer (selain default tema).
 const BORDER_COLOR = {
   temp_surface: "#000000",       // batas hitam di atas heatmap suhu
-  humidity_surface: "#000000",   // batas hitam di atas heatmap kelembapan
-  // Tutupan awan TIDAK didaftar lagi. Dulu hijau neon #39ff14, sekarang jatuh ke
-  // bawaan yaitu PUTIH di tema gelap, sama seperti parameter lain.
-  pressure_surface: "#6d7787",   // batas ABU (redup) di layer tekanan → isobar jadi garis utama
-  /* Tiga layer anomali MJO, diminta pemilik 6 Oktober. Paletnya terang dan
-     pucat di tengah rentang, dan garis batas PUTIH bawaan lenyap di atas
-     kuning muda dan lavender. Hitam terbaca di seluruh pita paletnya. */
   olr_anom: "#000000",
   u850_anom: "#000000",
   u200_anom: "#000000",
@@ -580,6 +602,97 @@ function setupModelSelect() {
     o.textContent = m.label;
     sel.appendChild(o);
   }
+  // Model pajangan ditempel di ekor, mati dan tak bisa dipilih.
+  for (const m of MODEL_PAJANGAN) {
+    const o = document.createElement("option");
+    o.textContent = m.label;
+    o.disabled = true;
+    sel.appendChild(o);
+  }
+  sel.value = MODEL_ID;
+  /* Dropdown TETAP TAMPIL walau isinya satu baris. Di app aslinya dia
+     disembunyikan supaya tidak ada pemilih tanpa pilihan, tapi di template ini
+     panel Model memang bagian yang harus terlihat. */
+  // Pindah model cuma boleh ke yang hidup. Option pajangan sudah disabled,
+  // tapi penjagaan di bawah tetap diperlukan buat jalur lain.
+  sel.addEventListener("change", async () => {
+    const id = sel.value;
+    if (id === MODEL_ID) return;
+    // Hash (layer, waktu, titik) sengaja DIBUANG. Layer & waktu model lama
+    // belum tentu ada di model baru, dan restore yang gagal separuh lebih
+    // membingungkan daripada mulai bersih.
+    location.href = location.pathname + (id === "gfs" ? "" : "?model=" + id);
+  });
+}
+
+function _fmtTglArsip(isoDate) {
+  const d = new Date(isoDate + "T00:00:00Z");
+  if (!isFinite(d.getTime())) return isoDate;
+  return d.toLocaleDateString("id-ID", {
+    weekday: "short", day: "2-digit", month: "short", year: "numeric", timeZone: "UTC",
+  });
+}
+
+async function setupArsipSelect() {
+  const sel = $("arsip-select");
+  if (!sel) return;
+  sel.innerHTML = "";
+
+  const oLive = document.createElement("option");
+  oLive.value = "";
+  oLive.textContent = "Prakiraan Terbaru";
+  sel.appendChild(oLive);
+
+  // Cek ketersediaan Arsip Historis 30 Hari
+  try {
+    const rh = await fetch("data/output/gfs_hist/catalog.json", { method: "HEAD", cache: "no-store" });
+    if (rh.ok) {
+      const grpH = document.createElement("optgroup");
+      grpH.label = "Historis Bergulir";
+      const oHist = document.createElement("option");
+      oHist.value = "hist";
+      oHist.textContent = "Arsip Historis (30 Hari)";
+      grpH.appendChild(oHist);
+      sel.appendChild(grpH);
+    }
+  } catch (e) {}
+
+  // Cek daftar snapshot prakiraan harian (hari ini + 3 hari lewat)
+  try {
+    const ra = await fetch("data/output/gfs_arsip/index.json", { cache: "no-store" });
+    if (ra.ok) {
+      const idx = await ra.json();
+      const dates = Array.isArray(idx.dates) ? idx.dates.slice() : [];
+      if (ARSIP_ID && ARSIP_ID !== "hist" && !dates.includes(ARSIP_ID)) {
+        dates.unshift(ARSIP_ID);
+      }
+      if (dates.length) {
+        const grpA = document.createElement("optgroup");
+        grpA.label = "Snapshot Prakiraan";
+        for (const tgl of dates) {
+          const o = document.createElement("option");
+          o.value = tgl;
+          o.textContent = _fmtTglArsip(tgl);
+          grpA.appendChild(o);
+        }
+        sel.appendChild(grpA);
+      }
+    }
+  } catch (e) {}
+
+  sel.value = ARSIP_ID;
+  if (sel.value !== ARSIP_ID) sel.value = "";
+
+  sel.addEventListener("change", () => {
+    const val = sel.value;
+    if (val === ARSIP_ID) return;
+    const p = new URLSearchParams();
+    if (MODEL_ID !== "gfs") p.set("model", MODEL_ID);
+    if (val) p.set("arsip", val);
+    const qs = p.toString();
+    location.href = location.pathname + (qs ? "?" + qs : "");
+   });
+
   // Model pajangan ditempel di ekor, mati dan tak bisa dipilih.
   for (const m of MODEL_PAJANGAN) {
     const o = document.createElement("option");
@@ -971,6 +1084,42 @@ mjoKepalaPane.style.pointerEvents = "none";
 const isobarPane = map.createPane("isobar");
 isobarPane.style.zIndex = 461;
 isobarPane.style.pointerEvents = "none";
+// Label 19 Kabupaten/Kota Provinsi Sumatera Barat
+const KAB_KOTA_SUMBAR = [
+  ["Kota Padang", -0.9471, 100.4172],
+  ["Kota Bukittinggi", -0.3056, 100.3692],
+  ["Kota Payakumbuh", -0.2202, 100.6308],
+  ["Kota Pariaman", -0.6268, 100.1200],
+  ["Kota Padang Panjang", -0.4663, 100.4000],
+  ["Kota Solok", -0.7893, 100.6540],
+  ["Kota Sawahlunto", -0.6775, 100.7785],
+  ["Kab. Agam", -0.2500, 100.1000],
+  ["Kab. Pasaman", 0.2500, 100.1200],
+  ["Kab. Pasaman Barat", 0.1500, 99.6500],
+  ["Kab. Lima Puluh Kota", -0.0500, 100.5500],
+  ["Kab. Tanah Datar", -0.4500, 100.5800],
+  ["Kab. Padang Pariaman", -0.5500, 100.2200],
+  ["Kab. Solok", -0.9500, 100.7800],
+  ["Kab. Solok Selatan", -1.4500, 101.2500],
+  ["Kab. Sijunjung", -0.7200, 100.9800],
+  ["Kab. Dharmasraya", -1.0500, 101.5500],
+  ["Kab. Pesisir Selatan", -1.5500, 100.6500],
+  ["Kab. Kep. Mentawai", -2.0500, 99.6500],
+];
+
+KAB_KOTA_SUMBAR.forEach(([nama, lat, lon]) => {
+  L.marker([lat, lon], {
+    pane: "labels",
+    interactive: false,
+    icon: L.divIcon({
+      className: "lbl-kab-sumbar",
+      html: `<span style="color:#ffffff;font:600 10px/1.1 'Geologica',sans-serif;text-shadow:0 1px 3px #000,0 0 6px #000;white-space:nowrap;letter-spacing:0.3px;">${nama}</span>`,
+      iconSize: [0, 0],
+    }),
+  }).addTo(map);
+});
+
+
 // Dua set label: GELAP (teks terang, utk tema gelap/angin) & TERANG (teks gelap,
 // utk tema terang/hujan). Ditukar oleh applyTheme() sesuai layer aktif.
 const _lblOpts = { pane: "labels", maxNativeZoom: 16, updateWhenZooming: false, keepBuffer: 4 };
@@ -1037,6 +1186,7 @@ function layerAwal(cat, avail) {
      MODEL membuka HUJAN, bukan angin. Juga diminta pemilik hari yang sama.
      Hujan yang paling dicari orang begitu peta terbuka, dan kartu Showcase
      di landing ikut memakai tampilan ini. */
+  if (cat.layers["potensi_banjir"]) return "potensi_banjir";
   if (cat.layers["rain_surface"]) return "rain_surface";
   return cat.layers["wind_surface"] ? "wind_surface" : avail[0];
 }
@@ -1157,11 +1307,24 @@ function applyTheme() {
   const color = BORDER_COLOR[activeLayer] || (light ? "#1c1b1b" : "#ffffff");
   const opacity = light ? 0.7 : 0.85;
   // Di layer Tekanan, batas dibuat lebih redup agar isobar jadi garis dominan.
-  const bOpacity = activeLayer === "pressure_surface" ? 0.5 : opacity;
+  const bOpacity = opacity;
   if (worldLayer) worldLayer.setStyle({ color, opacity: bOpacity });
   if (provLayer) provLayer.setStyle({ color, opacity: bOpacity });
 }
-
+// Skala warna partikel angin (0–20 m/s, step 2 m/s), selaras dengan PALET_ANGIN di render.py.
+const WIND_COLOR_SCALE = [
+  "#2b83ba", // 0 m/s  - biru tua
+  "#4da6ff", // 2 m/s  - biru terang
+  "#4ecdc4", // 4 m/s  - toska/cyan
+  "#66bd63", // 6 m/s  - hijau
+  "#a6d96a", // 8 m/s  - hijau muda
+  "#d9ef8b", // 10 m/s - hijau kekuningan
+  "#fee08b", // 12 m/s - kuning
+  "#fdae61", // 14 m/s - oranye
+  "#f46d43", // 16 m/s - oranye merah
+  "#d73027", // 18 m/s - merah
+  "#a50026", // 20+ m/s - merah gelap
+];
 // Warna partikel angin sesuai tema: gelap di latar terang, putih di latar gelap.
 function particleColor() {
   return LAYER_THEME[activeLayer] === "light" ? "#2b3550" : "#ffffff";
@@ -1346,12 +1509,27 @@ function tandaiSpineParameter(layerKey) {
 function renderLegendaAlas() {
   const baris = $("legend-alas");
   if (!baris) return;
-  const dasar = (MODEL && MODEL.satelit) ? ATAS_SATELIT[activeLayer] : null;
+
+  // Tampilkan legenda kecepatan angin saat membuka parameter selain Angin
+  const tampilAngin =
+    activeLayer !== "wind_surface" &&
+    !!(catalog && catalog.layers && catalog.layers["wind_surface"]);
+
+  const dasar = tampilAngin
+    ? "wind_surface"
+    : ((MODEL && MODEL.satelit) ? ATAS_SATELIT[activeLayer] : null);
   const def = dasar && LEGENDS[dasar];
   if (!def) { baris.hidden = true; return; }
+
   baris.hidden = false;
   const head = $("legend-alas-head"), cells = $("legend-alas-cells");
-  if (head) isiKepalaLegenda(head, dasar, def.head);
+  if (head) {
+    if (tampilAngin) {
+      head.innerHTML = `<span class="lh-sat">Angin (m/s)</span>`;
+    } else {
+      isiKepalaLegenda(head, dasar, def.head);
+    }
+  }
   if (cells) {
     cells.classList.toggle("legend-words", !!def.words);
     cells.innerHTML = def.cells.map(([label, bg, dark]) =>
@@ -1375,14 +1553,13 @@ function renderLegend(layerKey) {
   if (!def || !head || !cells) return;
   isiKepalaLegenda(head, layerKey, def.head);
   tandaiSpineParameter(layerKey);
-  cells.classList.toggle("legend-words", !!def.words);   // sel melebar utk label kata
+  cells.classList.toggle("legend-words", !!def.words); // sel melebar utk label kata
   cells.innerHTML = def.cells.map(([label, bg, dark]) =>
     (bg === "transparent"
       ? `<div class="legend-cell kotak-catur${dark ? " dark" : ""}">${label}</div>`
       : `<div class="legend-cell${dark ? " dark" : ""}" style="background:${bg}">${label}</div>`)
   ).join("");
 }
-
 function setActiveLayer(layerKey) {
   if (!catalog || !catalog.layers[layerKey] || layerKey === activeLayer) return;
   activeLayer = layerKey;
@@ -1417,16 +1594,19 @@ function setActiveLayer(layerKey) {
    tiba, tanpa menahan peta tampil. Lihat komentar panjang di showFrame. */
 function pasangAngin(data) {
   if (!velocityLayer) {
+    const isWindLayer = activeLayer === "wind_surface";
     velocityLayer = L.velocityLayer({
       displayValues: false,
       displayOptions: {
         velocityType: "Angin", position: "bottomleft", emptyString: "Tidak ada data",
-        angleConvention: "bearingCW", speedUnit: "kt", directionString: "Arah", speedString: "Kecepatan",
+        angleConvention: "bearingCW", speedUnit: "m/s", directionString: "Arah", speedString: "Kecepatan",
       },
       data,
-      minVelocity: 0, maxVelocity: 25, velocityScale: 0.012,
-      particleAge: 90, particleMultiplier: 1 / 260, lineWidth: 1.1,
-      colorScale: [particleColor()], frameRate: 24,
+      minVelocity: 0, maxVelocity: 20, velocityScale: 0.012,
+      particleAge: 90, particleMultiplier: 1 / 260,
+      lineWidth: isWindLayer ? 1.1 : 1.5,
+      colorScale: isWindLayer ? [particleColor()] : WIND_COLOR_SCALE,
+      frameRate: 24,
     });
     velocityLayer.addTo(map);
   } else {
@@ -2568,44 +2748,89 @@ document.addEventListener("fullscreenchange", () => {
 
 
 // ================= SEARCH KOTA/KABUPATEN =================
+function normCari(s) {
+  return String(s || "")
+    .toLowerCase()
+    .replace(/\bkab\.?\s+/g, "kabupaten ")
+    .replace(/\bkep\.?\s+/g, "kepulauan ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+function stripPrefixKota(s) {
+  return String(s || "")
+    .replace(/^(Kabupaten|Kab\.|Kota)(\s+Administrasi)?\s+/i, "")
+    .toLowerCase()
+    .trim();
+}
+
 let places = null, placesLoading = null;
 async function loadPlaces() {
   if (places) return places;
-  if (!placesLoading) placesLoading = fetch(ADMIN_BASE + "id_places.json")
-    .then((r) => r.json())
-    .then((a) => {
-      // b = nama tanpa prefix (utk cari "sleman"), f = nama penuh (lowercase).
-      // tier 0=ibukota provinsi, 1=kota, 2=kabupaten → menentukan mulai zoom berapa
-      // ikon kondisi kota boleh muncul (strategi anti-rame saat zoom-out).
-      places = a.map((p) => {
-        const tier = PROV_CAPITALS.has(p.n) ? 0 : (p.n.startsWith("Kota") ? 1 : 2);
+  if (!placesLoading) {
+    placesLoading = (async () => {
+      // Khusus pencarian wilayah Sumatera Barat saja (ambil dari KAB_KOTA_SUMBAR).
+      const arr = typeof KAB_KOTA_SUMBAR !== "undefined"
+        ? KAB_KOTA_SUMBAR.map(([n, lat, lon]) => ({
+            n: n
+              .replace(/^Kab\.\s+/, "Kabupaten ")
+              .replace(/\bKep\.\s+/, "Kepulauan "),
+            lat,
+            lon,
+          }))
+        : [];
+      const punyaCap = typeof PROV_CAPITALS !== "undefined";
+      places = arr.map((p) => {
+        const tier = punyaCap && PROV_CAPITALS.has(p.n)
+          ? 0
+          : (p.n.startsWith("Kota") ? 1 : 2);
         const minZoom = tier === 0 ? 0 : (tier === 1 ? 5.5 : 6.5);
-        return { n: p.n, lat: p.lat, lon: p.lon, tier, minZoom,
-          b: p.n.replace(/^(Kabupaten|Kota) /, "").toLowerCase(), f: p.n.toLowerCase() };
+        return {
+          n: p.n,
+          lat: p.lat,
+          lon: p.lon,
+          tier,
+          minZoom,
+          b: stripPrefixKota(p.n),
+          f: normCari(p.n),
+        };
       });
       return places;
-    });
+    })();
+  }
   return placesLoading;
 }
 function renderSearch(q) {
-  const box = $("search-results"); if (!box) return;
-  q = q.trim().toLowerCase();
-  if (!q || !places) { box.innerHTML = ""; return; }
-  const pre = [], sub = [];
-  for (const p of places) {
-    if (p.b.startsWith(q) || p.f.startsWith(q)) pre.push(p);       // awalan diprioritaskan
-    else if (p.b.includes(q) || p.f.includes(q)) sub.push(p);
+  const box = $("search-results"), sbox = $("search-box");
+  if (!box) return;
+  const qn = normCari(q);
+  if (!qn || !places || !places.length) {
+    box.innerHTML = "";
+    sbox?.classList.remove("open");
+    return;
   }
-  const res = pre.concat(sub).slice(0, 12);
+  const exact = [], pre = [], sub = [];
+  for (const p of places) {
+    if (p.f === qn || p.b === qn) exact.push(p);
+    else if (p.b.startsWith(qn) || p.f.startsWith(qn)) pre.push(p);
+    else if (p.b.includes(qn) || p.f.includes(qn)) sub.push(p);
+  }
+  const res = exact.concat(pre, sub).slice(0, 12);
   box.innerHTML = res.length
-    ? res.map((p) => `<div class="search-item" data-lat="${p.lat}" data-lon="${p.lon}">${p.n}</div>`).join("")
+    ? res.map((p) =>
+        `<div class="search-item" data-lat="${p.lat}" data-lon="${p.lon}">${escHtml(p.n)}</div>`
+      ).join("")
     : '<div class="search-empty">Tak ada hasil</div>';
-}
-function pickPlace(lat, lon, name) {
-  map.setView([lat, lon], 8, { animate: true });
-  $("search-box")?.classList.remove("open");
+  sbox?.classList.add("open");
 }
 
+function pickPlace(lat, lon, name) {
+  const zTarget = Math.min(10, map.getMaxZoom());
+  map.flyTo([lat, lon], zTarget, { animate: true, duration: 0.9 });
+  const sin = $("search-input"), box = $("search-results");
+  if (sin && name) sin.value = name;
+  if (box) box.innerHTML = "";
+  $("search-box")?.classList.remove("open");
+}
 // ================= LABEL & IKON KONDISI PER KOTA =================
 // Kondisi cuaca titik dari hujan (mm/jam) + tutupan awan (%). sev = prioritas
 // declutter (cuaca lebih parah menang saat berdesakan).
@@ -2732,21 +2957,12 @@ let cityData = null, cityDataLoading = null, cityIndexByName = null;
 // Satuan per parameter untuk label kota. Pakai SIMBOL, bukan kata.
 // Derajat & persen menempel ke angka, sisanya diberi spasi (31°C, 88%, 12 kt).
 const CITY_UNIT = {
-  wind_surface: { u: "kt", d: 0 },
+  wind_surface: { u: "m/s", d: 1 },
   rain_surface: { u: "mm", d: 1 },
   rain_accum_surface: { u: "mm", d: 0 },
   temp_surface: { u: "\u00b0C", d: 0 },
-  humidity_surface: { u: "%", d: 0 },
-  cloud_surface: { u: "%", d: 0 },
-  pressure_surface: { u: "hPa", d: 0 },
-  storm_potential: { u: "J/kg", d: 0 },
-  cin_surface: { u: "J/kg", d: 0 },
 };
-const CITY_VAR = { wind_surface: "wind", rain_surface: "rain", temp_surface: "temp",
-                   humidity_surface: "humidity", cloud_surface: "cloud",
-                   pressure_surface: "pressure", storm_potential: "cape",
-                   cin_surface: "cin" };
-
+const CITY_VAR = { wind_surface: "wind", rain_surface: "rain", temp_surface: "temp" };
 // Nilai parameter aktif di satu kota. Rumusnya SENGAJA disamakan dengan chartSeries
 // supaya angka di label dan angka di grafik panel titik tak pernah berbeda.
 
@@ -3144,7 +3360,7 @@ const HOV_KUNCI = { olr_anom: "olr", u850_anom: "u850", u200_anom: "u200" };
 // Warna isobar MENGIKUTI palet tekanan (dari legenda) pada nilai hPa garis itu,
 // lalu digelapkan ("lebih tua") agar kontras; dipadu halo putih supaya terbaca
 // di zona terang (~1013) maupun gelap (biru/oranye).
-const _PRESS_STOPS = LEGENDS.pressure_surface.cells.map(([lab, hex]) => [parseFloat(lab), hex]);
+const _PRESS_STOPS = [];
 const _hex2rgb = (h) => { h = h.replace("#", ""); return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)]; };
 const _rgb2hex = (r, g, b) => "#" + [r, g, b].map((x) => Math.max(0, Math.min(255, Math.round(x))).toString(16).padStart(2, "0")).join("");
 
@@ -3301,6 +3517,7 @@ async function init() {
      setupModelSelect aman di sini, dia cuma membaca daftar MODELS yang sudah
      dideklarasikan di kepala berkas. */
   setupModelSelect();      // dropdown MODEL, WAJIB duluan supaya tidak terjebak
+  setupArsipSelect();
 
   try {
     // MODE KOSONG. Salinan untuk ditinjau dan salinan yang baru dipasang di
@@ -3588,15 +3805,35 @@ async function init() {
     $("mjo-note-toggle")?.addEventListener("click", () => $("mjo-note").classList.toggle("open"));
 
     // Pencarian kota/kabupaten
+    // Pencarian kota/kabupaten
     const sbox = $("search-box"), sin = $("search-input");
+    const swrap = sbox?.closest(".search-wrap");
+    loadPlaces(); // langsung muat daftar kota sejak halaman dibuka
+
     $("search-btn")?.addEventListener("click", () => {
-      if (sbox.classList.toggle("open")) { loadPlaces(); sin.focus(); }
+      if (sbox?.classList.toggle("open")) { loadPlaces(); sin?.focus(); }
     });
-    sin?.addEventListener("input", (e) => renderSearch(e.target.value));
-    sin?.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") sbox.classList.remove("open");
+    sin?.addEventListener("focus", async () => {
+      await loadPlaces();
+      if (sin.value.trim()) renderSearch(sin.value);
+    });
+    sin?.addEventListener("input", async (e) => {
+      await loadPlaces();
+      renderSearch(e.target.value);
+    });
+    sin?.addEventListener("keydown", async (e) => {
+      if (e.key === "Escape") {
+        const box = $("search-results");
+        if (box) box.innerHTML = "";
+        sbox?.classList.remove("open");
+      }
       if (e.key === "Enter") {
-        const f = $("search-results").querySelector(".search-item");
+        e.preventDefault();
+        await loadPlaces();
+        if (!$("search-results")?.querySelector(".search-item")) {
+          renderSearch(sin.value);
+        }
+        const f = $("search-results")?.querySelector(".search-item");
         if (f) pickPlace(parseFloat(f.dataset.lat), parseFloat(f.dataset.lon), f.textContent);
       }
     });
@@ -3604,6 +3841,14 @@ async function init() {
       const it = e.target.closest(".search-item");
       if (it) pickPlace(parseFloat(it.dataset.lat), parseFloat(it.dataset.lon), it.textContent);
     });
+    document.addEventListener("click", (e) => {
+      if (swrap && !swrap.contains(e.target)) {
+        const box = $("search-results");
+        if (box) box.innerHTML = "";
+        sbox?.classList.remove("open");
+      }
+    });
+
     current = nearestNowIndex();       // mulai di frame terdekat "sekarang"
     await showFrame(current);
     restoreFromHash();                 // pulihkan layer/waktu/titik dari link dibagikan
@@ -3814,7 +4059,3 @@ let ausmiBase = null, ausmiCari = null;
    TIGA deret sekaligus, mentah, halus, dan klimatologi, plus garis nol yang
    harus tepat sebab tanda indeks inilah yang punya arti. Memaksanya masuk ke
    sana berarti menambah cabang di fungsi yang dipakai belasan grafik lain. */
-
-
-
-

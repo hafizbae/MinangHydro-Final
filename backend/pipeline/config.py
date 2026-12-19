@@ -20,6 +20,20 @@ from pathlib import Path
 AKAR = Path(__file__).resolve().parents[2]
 RAW_DIR = AKAR / "backend" / "data" / "raw"          # GRIB mentah, sementara
 OUTPUT_DIR = AKAR / "frontend" / "data" / "output" / "gfs"   # PNG + catalog.json
+# Tambahkan tepat di bawah OUTPUT_DIR = ...
+ARSIP_DIR = AKAR / "frontend" / "data" / "output" / "gfs_arsip"
+HIST_DIR = AKAR / "frontend" / "data" / "output" / "gfs_hist"
+for _d in (RAW_DIR, OUTPUT_DIR, ARSIP_DIR, HIST_DIR):
+    _d.mkdir(parents=True, exist_ok=True)
+
+# Ubah rentang prakiraan menjadi 5 hari penuh (0–120 jam, 41 langkah per 3 jam)
+FORECAST_STEPS = list(range(0, 121, 3))
+
+# Aturan retensi (dalam hari kalender WIB)
+ARSIP_FORECAST_KEEP_DAYS = 3   # 6 Des menyimpan 6, 5, 4, 3 Des (2 Des dihapus)
+HIST_KEEP_DAYS = 30            # 2 Des menyimpan 2 Nov–2 Des (1 Nov dihapus)
+HIST_INCLUDE_WIND = False      # Ubah True jika mau partikel angin di historis (+~19 MB)
+DEMNAS_FILE = AKAR / "backend" / "data" / "demnas_sumbar.npz"
 
 for _d in (RAW_DIR, OUTPUT_DIR):
     _d.mkdir(parents=True, exist_ok=True)
@@ -33,11 +47,13 @@ for _d in (RAW_DIR, OUTPUT_DIR):
 # tidak mungkin berbeda.
 # ---------------------------------------------------------------------------
 REGION = {
-    "left_lon": 62.0,     # 62 BT, Laut Arab
-    "right_lon": 180.0,   # 180 BT, batas antimeridian
-    "top_lat": 33.0,      # 33 LU
-    "bottom_lat": -33.0,  # 33 LS
+    "left_lon": 94.0,     # 94 BT, Samudra Hindia barat Sumatera
+    "right_lon": 107.0,   # 107 BT, Laut Natuna / Selat Karimata
+    "top_lat": 6.5,       # 6.5 LU, ujung utara Sumatera
+    "bottom_lat": -6.5,   # 6.5 LS, Selat Sunda
 }
+
+VIEW_CORE = [98.4, -3.6, 102.0, 1.0]
 
 # ---------------------------------------------------------------------------
 # Model GFS milik NOAA/NCEP, kisi 0,25 derajat.
@@ -57,7 +73,7 @@ GFS = {
 # Langkah prakiraan yang diambil, dalam jam. 0 sampai 24 tiap 3 jam, sembilan
 # bingkai. Dilebarkan dengan mengubah angka ketiga, misalnya range(0, 73, 3)
 # untuk tiga hari penuh.
-FORECAST_STEPS = list(range(0, 25, 3))
+FORECAST_STEPS = list(range(0, 97, 3))
 
 # ---------------------------------------------------------------------------
 # Daftar parameter yang dimasak pipeline ini.
@@ -74,6 +90,21 @@ FORECAST_STEPS = list(range(0, 25, 3))
 #   filter_keys  penyaring tambahan kalau satu variabel punya beberapa versi
 # ---------------------------------------------------------------------------
 LAYERS = {
+    "potensi_banjir": {
+        "kind": "scalar",
+        "var": "PRATE",
+        "grib_level": "surface",
+        "level_label": "surface",
+        "units": "%",
+        "filter_keys": {"stepType": "instant"},
+    },
+    "kerentanan_medan": {
+        "kind": "scalar",
+        "var": "DEMNAS",
+        "grib_level": "surface",
+        "level_label": "surface",
+        "units": "%",
+    },
     "wind_surface": {
         "kind": "vector",                 # butuh dua komponen, timur barat dan utara selatan
         "u_var": "UGRD",
@@ -108,42 +139,5 @@ LAYERS = {
         "level_label": "surface",
         "offset": -273.15,                # Kelvin ke Celsius
         "units": "\u00b0C",
-    },
-    "humidity_surface": {
-        "kind": "scalar",
-        "var": "RH",
-        "grib_level": "2_m_above_ground",
-        "level_label": "surface",
-        "units": "%",
-    },
-    "cloud_surface": {
-        "kind": "scalar",
-        "var": "TCDC",
-        "grib_level": "entire_atmosphere",
-        "level_label": "surface",
-        "units": "%",
-        "filter_keys": {"stepType": "instant"},
-    },
-    "pressure_surface": {
-        "kind": "scalar",
-        "var": "PRMSL",
-        "grib_level": "mean_sea_level",
-        "level_label": "surface",
-        "to_unit": 0.01,                  # Pascal ke hektopascal
-        "units": "hPa",
-    },
-    "storm_potential": {
-        "kind": "scalar",
-        "var": "CAPE",                    # energi labil, bahan bakar badai
-        "grib_level": "surface",
-        "level_label": "surface",
-        "units": "J/kg",
-    },
-    "cin_surface": {
-        "kind": "scalar",
-        "var": "CIN",                     # penahan naiknya udara, nilainya negatif
-        "grib_level": "surface",
-        "level_label": "surface",
-        "units": "J/kg",
     },
 }

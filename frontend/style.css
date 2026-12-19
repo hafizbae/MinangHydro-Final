@@ -3078,3 +3078,92 @@ body { font-weight: 200; }
    Sudah berlaku sejak dulu untuk model yang katalognya tanpa `akurasi`,
    dan ketahuan waktu lencana sonde ditambahkan. */
 #acc-badge[hidden], #acc-badge-sonde[hidden] { display: none; }
+
+.wu-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 1px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.12);
+  pointer-events: auto;
+  vertical-align: middle;
+}
+.wu-btn {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  opacity: 0.65;
+  font: inherit;
+  font-size: 10px;
+  line-height: 1.2;
+  padding: 1px 6px;
+  border-radius: 3px;
+  cursor: pointer;
+}
+.wu-btn.active {
+  background: rgba(255, 255, 255, 0.9);
+  color: #111;
+  opacity: 1;
+}
+
+/* Logo MinangHydro mengambang di atas tengah (gaya Windy) */
+.logo-tengah {
+  position: fixed;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  height: clamp(54px, 7vw, 72px); /* sesuaikan jika logo sudah di-crop rapat */
+  width: auto;
+  z-index: 800; /* di atas pane label/pos peta (z-index 690) */
+  pointer-events: none; /* peta tetap bisa digeser/diklik di belakang logo */
+  user-select: none;
+  object-fit: contain;
+  /* Opsional: perkuat bayangan gelap bila menimpa area hujan biru pekat */
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.7));
+}
+
+@media (max-width: 640px) {
+  .logo-tengah {
+    top: 8px;
+    height: 46px;
+  }
+}
+
+
+/* === Revisi lanjutan desktop === */
+@media (min-width: 769px) {
+  /* 1. Perbesar logo MinangHydro tengah-atas */
+  .logo-tengah {
+    height: 155px !important;   /* ubah antara 95px - 135px sesuai selera */
+    width: auto !important;
+    max-width: none !important;
+    top: 8px !important;
+  }
+
+  /* 2. Naikkan Last update + Parameter ke paling pojok kiri atas */
+  .status {
+    position: fixed !important;
+    top: 10px !important;
+    left: 10px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    transform: none !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 6px !important;
+    z-index: 900;
+  }
+
+  /* 3. Naikkan tab MODEL tepat di bawah tab PARAMETER */
+  #sisi-model {
+    position: fixed !important;
+    top: 290px !important;      /* geser naik/turun agar pas di bawah PARAMETER */
+    bottom: auto !important;
+    left: 0 !important;
+    margin: 0 !important;
+    transform: none !important;
+  }
+}
+

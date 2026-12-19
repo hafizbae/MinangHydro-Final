@@ -5,10 +5,15 @@ frontend/data/output/gfs/*
 !frontend/data/output/gfs/.gitkeep
 
 # GRIB mentah, sementara, dihapus sendiri sesudah diolah.
-backend/data/
+backend/data/*
+!backend/data/demnas_sumbar.npz
 
 # Bawaan Python
 __pycache__/
 *.py[cod]
 .venv/
 venv/
+
+*.bak*
+frontend/data/output/gfs_arsip/
+frontend/data/output/gfs_hist/
