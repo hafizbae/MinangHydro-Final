@@ -1,0 +1,1482 @@
+[
+  {
+    "hybas_id": 5080000680,
+    "lat": -3.3706,
+    "lon": 102.0763,
+    "area_km2": 579.6,
+    "elev_mean_m": 29.8,
+    "slope_mean_deg": 1.3,
+    "q_base_mean_m3s": 0.61,
+    "q_base_max_m3s": 0.61
+  },
+  {
+    "hybas_id": 5080000730,
+    "lat": -3.2944,
+    "lon": 101.9878,
+    "area_km2": 373.6,
+    "elev_mean_m": 50.2,
+    "slope_mean_deg": 1.7,
+    "q_base_mean_m3s": 8.58,
+    "q_base_max_m3s": 19.92
+  },
+  {
+    "hybas_id": 5080000740,
+    "lat": -3.2606,
+    "lon": 101.9361,
+    "area_km2": 220.2,
+    "elev_mean_m": 54.7,
+    "slope_mean_deg": 1.8,
+    "q_base_mean_m3s": 6.71,
+    "q_base_max_m3s": 10.69
+  },
+  {
+    "hybas_id": 5080000770,
+    "lat": -3.1448,
+    "lon": 102.1261,
+    "area_km2": 2366.9,
+    "elev_mean_m": 147.5,
+    "slope_mean_deg": 3.5,
+    "q_base_mean_m3s": 32.0,
+    "q_base_max_m3s": 121.44
+  },
+  {
+    "hybas_id": 5080000780,
+    "lat": -3.2745,
+    "lon": 101.7096,
+    "area_km2": 113.6,
+    "elev_mean_m": 51.3,
+    "slope_mean_deg": 1.4,
+    "q_base_mean_m3s": 1.54,
+    "q_base_max_m3s": 1.54
+  },
+  {
+    "hybas_id": 5080000790,
+    "lat": -2.9227,
+    "lon": 101.9341,
+    "area_km2": 1087.1,
+    "elev_mean_m": 540.9,
+    "slope_mean_deg": 8.0,
+    "q_base_mean_m3s": 21.38,
+    "q_base_max_m3s": 45.85
+  },
+  {
+    "hybas_id": 5080000800,
+    "lat": -3.0615,
+    "lon": 101.6436,
+    "area_km2": 563.3,
+    "elev_mean_m": 112.5,
+    "slope_mean_deg": 2.4,
+    "q_base_mean_m3s": 4.1,
+    "q_base_max_m3s": 10.82
+  },
+  {
+    "hybas_id": 5080000850,
+    "lat": -2.8292,
+    "lon": 101.7156,
+    "area_km2": 760.9,
+    "elev_mean_m": 565.2,
+    "slope_mean_deg": 9.3,
+    "q_base_mean_m3s": 6.33,
+    "q_base_max_m3s": 25.41
+  },
+  {
+    "hybas_id": 5080000860,
+    "lat": -2.7473,
+    "lon": 101.5127,
+    "area_km2": 1544.3,
+    "elev_mean_m": 270.6,
+    "slope_mean_deg": 5.6,
+    "q_base_mean_m3s": 4.46,
+    "q_base_max_m3s": 24.55
+  },
+  {
+    "hybas_id": 5080000940,
+    "lat": -2.5456,
+    "lon": 101.6719,
+    "area_km2": 1125.4,
+    "elev_mean_m": 1042.2,
+    "slope_mean_deg": 9.5,
+    "q_base_mean_m3s": 9.97,
+    "q_base_max_m3s": 40.05
+  },
+  {
+    "hybas_id": 5080000950,
+    "lat": -2.5174,
+    "lon": 101.3235,
+    "area_km2": 786.0,
+    "elev_mean_m": 241.0,
+    "slope_mean_deg": 5.2,
+    "q_base_mean_m3s": 8.04,
+    "q_base_max_m3s": 27.0
+  },
+  {
+    "hybas_id": 5080000980,
+    "lat": -2.3829,
+    "lon": 101.321,
+    "area_km2": 800.7,
+    "elev_mean_m": 483.5,
+    "slope_mean_deg": 6.8,
+    "q_base_mean_m3s": 6.08,
+    "q_base_max_m3s": 28.82
+  },
+  {
+    "hybas_id": 5080000990,
+    "lat": -2.3047,
+    "lon": 101.075,
+    "area_km2": 696.5,
+    "elev_mean_m": 197.4,
+    "slope_mean_deg": 3.2,
+    "q_base_mean_m3s": 5.65,
+    "q_base_max_m3s": 16.18
+  },
+  {
+    "hybas_id": 5080001020,
+    "lat": -2.0768,
+    "lon": 101.1186,
+    "area_km2": 2292.4,
+    "elev_mean_m": 543.8,
+    "slope_mean_deg": 7.8,
+    "q_base_mean_m3s": 13.52,
+    "q_base_max_m3s": 115.59
+  },
+  {
+    "hybas_id": 5080001030,
+    "lat": -1.8378,
+    "lon": 100.9705,
+    "area_km2": 707.5,
+    "elev_mean_m": 541.9,
+    "slope_mean_deg": 9.0,
+    "q_base_mean_m3s": 5.7,
+    "q_base_max_m3s": 24.67
+  },
+  {
+    "hybas_id": 5080001080,
+    "lat": -1.6706,
+    "lon": 100.9216,
+    "area_km2": 539.3,
+    "elev_mean_m": 810.4,
+    "slope_mean_deg": 11.9,
+    "q_base_mean_m3s": 9.29,
+    "q_base_max_m3s": 35.57
+  },
+  {
+    "hybas_id": 5080001090,
+    "lat": -1.6869,
+    "lon": 100.8191,
+    "area_km2": 124.5,
+    "elev_mean_m": 310.6,
+    "slope_mean_deg": 8.3,
+    "q_base_mean_m3s": 4.59,
+    "q_base_max_m3s": 6.82
+  },
+  {
+    "hybas_id": 5080001120,
+    "lat": -1.5445,
+    "lon": 100.8284,
+    "area_km2": 473.7,
+    "elev_mean_m": 720.5,
+    "slope_mean_deg": 13.0,
+    "q_base_mean_m3s": 7.9,
+    "q_base_max_m3s": 32.94
+  },
+  {
+    "hybas_id": 5080001130,
+    "lat": -1.1685,
+    "lon": 100.581,
+    "area_km2": 3068.8,
+    "elev_mean_m": 684.6,
+    "slope_mean_deg": 12.0,
+    "q_base_mean_m3s": 6.81,
+    "q_base_max_m3s": 37.52
+  },
+  {
+    "hybas_id": 5080001300,
+    "lat": -0.5945,
+    "lon": 100.3714,
+    "area_km2": 526.8,
+    "elev_mean_m": 681.1,
+    "slope_mean_deg": 11.3,
+    "q_base_mean_m3s": 6.4,
+    "q_base_max_m3s": 41.6
+  },
+  {
+    "hybas_id": 5080001310,
+    "lat": -0.5074,
+    "lon": 100.1619,
+    "area_km2": 1183.7,
+    "elev_mean_m": 241.5,
+    "slope_mean_deg": 4.3,
+    "q_base_mean_m3s": 3.92,
+    "q_base_max_m3s": 18.47
+  },
+  {
+    "hybas_id": 5080001390,
+    "lat": -0.3109,
+    "lon": 100.0987,
+    "area_km2": 514.5,
+    "elev_mean_m": 433.4,
+    "slope_mean_deg": 7.0,
+    "q_base_mean_m3s": 7.28,
+    "q_base_max_m3s": 25.44
+  },
+  {
+    "hybas_id": 5080001400,
+    "lat": -0.2281,
+    "lon": 99.9738,
+    "area_km2": 421.4,
+    "elev_mean_m": 177.2,
+    "slope_mean_deg": 4.0,
+    "q_base_mean_m3s": 6.4,
+    "q_base_max_m3s": 18.81
+  },
+  {
+    "hybas_id": 5080001430,
+    "lat": -0.0899,
+    "lon": 100.117,
+    "area_km2": 2115.7,
+    "elev_mean_m": 551.1,
+    "slope_mean_deg": 7.1,
+    "q_base_mean_m3s": 12.16,
+    "q_base_max_m3s": 88.64
+  },
+  {
+    "hybas_id": 5080001440,
+    "lat": 0.0335,
+    "lon": 99.8269,
+    "area_km2": 296.4,
+    "elev_mean_m": 192.6,
+    "slope_mean_deg": 2.9,
+    "q_base_mean_m3s": 3.61,
+    "q_base_max_m3s": 6.48
+  },
+  {
+    "hybas_id": 5080001490,
+    "lat": 0.2729,
+    "lon": 99.8522,
+    "area_km2": 1548.0,
+    "elev_mean_m": 625.7,
+    "slope_mean_deg": 8.9,
+    "q_base_mean_m3s": 13.11,
+    "q_base_max_m3s": 72.87
+  },
+  {
+    "hybas_id": 5080001500,
+    "lat": 0.202,
+    "lon": 99.6235,
+    "area_km2": 683.8,
+    "elev_mean_m": 72.3,
+    "slope_mean_deg": 1.7,
+    "q_base_mean_m3s": 5.91,
+    "q_base_max_m3s": 18.66
+  },
+  {
+    "hybas_id": 5080001550,
+    "lat": 0.3256,
+    "lon": 99.5281,
+    "area_km2": 569.8,
+    "elev_mean_m": 285.9,
+    "slope_mean_deg": 3.4,
+    "q_base_mean_m3s": 8.55,
+    "q_base_max_m3s": 34.18
+  },
+  {
+    "hybas_id": 5080001560,
+    "lat": 0.2882,
+    "lon": 99.2908,
+    "area_km2": 442.2,
+    "elev_mean_m": 50.9,
+    "slope_mean_deg": 3.0,
+    "q_base_mean_m3s": 3.41,
+    "q_base_max_m3s": 11.06
+  },
+  {
+    "hybas_id": 5080001610,
+    "lat": 0.4851,
+    "lon": 99.4085,
+    "area_km2": 1287.9,
+    "elev_mean_m": 343.5,
+    "slope_mean_deg": 6.0,
+    "q_base_mean_m3s": 13.77,
+    "q_base_max_m3s": 83.3
+  },
+  {
+    "hybas_id": 5080001620,
+    "lat": 0.475,
+    "lon": 99.1468,
+    "area_km2": 84.1,
+    "elev_mean_m": 17.3,
+    "slope_mean_deg": 0.8,
+    "q_base_mean_m3s": 1.37,
+    "q_base_max_m3s": 1.93
+  },
+  {
+    "hybas_id": 5080001630,
+    "lat": 0.6551,
+    "lon": 99.3368,
+    "area_km2": 742.6,
+    "elev_mean_m": 482.4,
+    "slope_mean_deg": 8.2,
+    "q_base_mean_m3s": 8.37,
+    "q_base_max_m3s": 44.73
+  },
+  {
+    "hybas_id": 5080001640,
+    "lat": 0.706,
+    "lon": 99.1428,
+    "area_km2": 450.3,
+    "elev_mean_m": 118.6,
+    "slope_mean_deg": 4.2,
+    "q_base_mean_m3s": 4.31,
+    "q_base_max_m3s": 17.26
+  },
+  {
+    "hybas_id": 5080001680,
+    "lat": 0.864,
+    "lon": 99.1003,
+    "area_km2": 375.4,
+    "elev_mean_m": 124.6,
+    "slope_mean_deg": 4.7,
+    "q_base_mean_m3s": 3.6,
+    "q_base_max_m3s": 22.94
+  },
+  {
+    "hybas_id": 5080001690,
+    "lat": 0.9459,
+    "lon": 98.977,
+    "area_km2": 75.1,
+    "elev_mean_m": 23.7,
+    "slope_mean_deg": 0.7,
+    "q_base_mean_m3s": 0.0,
+    "q_base_max_m3s": 0.0
+  },
+  {
+    "hybas_id": 5080140700,
+    "lat": 0.9203,
+    "lon": 99.2295,
+    "area_km2": 804.6,
+    "elev_mean_m": 480.4,
+    "slope_mean_deg": 9.3,
+    "q_base_mean_m3s": 5.04,
+    "q_base_max_m3s": 25.45
+  },
+  {
+    "hybas_id": 5080140000,
+    "lat": 1.0806,
+    "lon": 99.2701,
+    "area_km2": 802.1,
+    "elev_mean_m": 409.4,
+    "slope_mean_deg": 10.3,
+    "q_base_mean_m3s": 46.51,
+    "q_base_max_m3s": 104.77
+  },
+  {
+    "hybas_id": 5080141350,
+    "lat": 1.2358,
+    "lon": 99.3745,
+    "area_km2": 1016.8,
+    "elev_mean_m": 488.7,
+    "slope_mean_deg": 8.7,
+    "q_base_mean_m3s": 20.41,
+    "q_base_max_m3s": 47.56
+  },
+  {
+    "hybas_id": 5080141370,
+    "lat": 0.7907,
+    "lon": 99.6112,
+    "area_km2": 1140.6,
+    "elev_mean_m": 792.3,
+    "slope_mean_deg": 11.1,
+    "q_base_mean_m3s": 12.99,
+    "q_base_max_m3s": 52.75
+  },
+  {
+    "hybas_id": 5080144670,
+    "lat": 0.5915,
+    "lon": 99.8473,
+    "area_km2": 232.4,
+    "elev_mean_m": 1092.2,
+    "slope_mean_deg": 12.6,
+    "q_base_mean_m3s": 3.07,
+    "q_base_max_m3s": 7.81
+  },
+  {
+    "hybas_id": 5080144700,
+    "lat": 0.5528,
+    "lon": 99.7688,
+    "area_km2": 233.5,
+    "elev_mean_m": 1204.0,
+    "slope_mean_deg": 13.4,
+    "q_base_mean_m3s": 3.42,
+    "q_base_max_m3s": 8.66
+  },
+  {
+    "hybas_id": 5080138810,
+    "lat": 1.138,
+    "lon": 99.6741,
+    "area_km2": 1284.0,
+    "elev_mean_m": 480.7,
+    "slope_mean_deg": 8.5,
+    "q_base_mean_m3s": 1.42,
+    "q_base_max_m3s": 2.99
+  },
+  {
+    "hybas_id": 5080138260,
+    "lat": 0.8853,
+    "lon": 100.6383,
+    "area_km2": 2433.9,
+    "elev_mean_m": 98.3,
+    "slope_mean_deg": 2.0,
+    "q_base_mean_m3s": 48.3,
+    "q_base_max_m3s": 155.13
+  },
+  {
+    "hybas_id": 5080139150,
+    "lat": 1.0785,
+    "lon": 100.6214,
+    "area_km2": 504.3,
+    "elev_mean_m": 40.9,
+    "slope_mean_deg": 0.7,
+    "q_base_mean_m3s": 2.07,
+    "q_base_max_m3s": 3.95
+  },
+  {
+    "hybas_id": 5080140850,
+    "lat": 1.0082,
+    "lon": 100.0407,
+    "area_km2": 1328.1,
+    "elev_mean_m": 237.1,
+    "slope_mean_deg": 4.1,
+    "q_base_mean_m3s": 2.17,
+    "q_base_max_m3s": 6.35
+  },
+  {
+    "hybas_id": 5080140900,
+    "lat": 1.009,
+    "lon": 100.4972,
+    "area_km2": 23.8,
+    "elev_mean_m": 44.2,
+    "slope_mean_deg": 0.9,
+    "q_base_mean_m3s": 57.36,
+    "q_base_max_m3s": 57.36
+  },
+  {
+    "hybas_id": 5080141230,
+    "lat": 0.8496,
+    "lon": 100.448,
+    "area_km2": 526.8,
+    "elev_mean_m": 81.3,
+    "slope_mean_deg": 1.4,
+    "q_base_mean_m3s": 4.75,
+    "q_base_max_m3s": 17.53
+  },
+  {
+    "hybas_id": 5080141120,
+    "lat": 0.869,
+    "lon": 100.1378,
+    "area_km2": 1333.5,
+    "elev_mean_m": 405.2,
+    "slope_mean_deg": 6.9,
+    "q_base_mean_m3s": 9.08,
+    "q_base_max_m3s": 39.31
+  },
+  {
+    "hybas_id": 5080145530,
+    "lat": 0.5104,
+    "lon": 100.0786,
+    "area_km2": 2238.1,
+    "elev_mean_m": 650.1,
+    "slope_mean_deg": 10.9,
+    "q_base_mean_m3s": 8.97,
+    "q_base_max_m3s": 72.09
+  },
+  {
+    "hybas_id": 5080145600,
+    "lat": 0.3374,
+    "lon": 100.2861,
+    "area_km2": 906.4,
+    "elev_mean_m": 731.7,
+    "slope_mean_deg": 14.6,
+    "q_base_mean_m3s": 8.01,
+    "q_base_max_m3s": 26.2
+  },
+  {
+    "hybas_id": 5080003980,
+    "lat": 1.1771,
+    "lon": 101.7382,
+    "area_km2": 2598.0,
+    "elev_mean_m": 29.7,
+    "slope_mean_deg": 0.7,
+    "q_base_mean_m3s": 1.1,
+    "q_base_max_m3s": 1.63
+  },
+  {
+    "hybas_id": 5080004000,
+    "lat": 0.9659,
+    "lon": 102.0518,
+    "area_km2": 740.0,
+    "elev_mean_m": 32.6,
+    "slope_mean_deg": 0.3,
+    "q_base_mean_m3s": 1.56,
+    "q_base_max_m3s": 2.02
+  },
+  {
+    "hybas_id": 5080143270,
+    "lat": 0.8144,
+    "lon": 101.9387,
+    "area_km2": 320.4,
+    "elev_mean_m": 25.4,
+    "slope_mean_deg": 0.6,
+    "q_base_mean_m3s": 185.61,
+    "q_base_max_m3s": 404.15
+  },
+  {
+    "hybas_id": 5080143720,
+    "lat": 0.7346,
+    "lon": 101.833,
+    "area_km2": 231.3,
+    "elev_mean_m": 20.5,
+    "slope_mean_deg": 0.7,
+    "q_base_mean_m3s": 176.33,
+    "q_base_max_m3s": 381.6
+  },
+  {
+    "hybas_id": 5080143750,
+    "lat": 0.6129,
+    "lon": 101.9181,
+    "area_km2": 485.8,
+    "elev_mean_m": 23.5,
+    "slope_mean_deg": 0.8,
+    "q_base_mean_m3s": 4.38,
+    "q_base_max_m3s": 16.64
+  },
+  {
+    "hybas_id": 5080143460,
+    "lat": 0.6133,
+    "lon": 101.5594,
+    "area_km2": 1726.8,
+    "elev_mean_m": 28.8,
+    "slope_mean_deg": 0.9,
+    "q_base_mean_m3s": 60.79,
+    "q_base_max_m3s": 261.44
+  },
+  {
+    "hybas_id": 5080143380,
+    "lat": 0.8661,
+    "lon": 101.6564,
+    "area_km2": 720.9,
+    "elev_mean_m": 27.1,
+    "slope_mean_deg": 0.8,
+    "q_base_mean_m3s": 27.48,
+    "q_base_max_m3s": 111.55
+  },
+  {
+    "hybas_id": 5080141750,
+    "lat": 0.8791,
+    "lon": 101.4627,
+    "area_km2": 182.5,
+    "elev_mean_m": 36.6,
+    "slope_mean_deg": 1.1,
+    "q_base_mean_m3s": 20.59,
+    "q_base_max_m3s": 79.46
+  },
+  {
+    "hybas_id": 5080141720,
+    "lat": 0.9981,
+    "lon": 101.5603,
+    "area_km2": 165.4,
+    "elev_mean_m": 27.7,
+    "slope_mean_deg": 1.0,
+    "q_base_mean_m3s": 2.85,
+    "q_base_max_m3s": 5.94
+  },
+  {
+    "hybas_id": 5080141130,
+    "lat": 1.0535,
+    "lon": 101.4455,
+    "area_km2": 169.0,
+    "elev_mean_m": 22.4,
+    "slope_mean_deg": 1.0,
+    "q_base_mean_m3s": 61.9,
+    "q_base_max_m3s": 61.9
+  },
+  {
+    "hybas_id": 5080141170,
+    "lat": 0.913,
+    "lon": 101.3853,
+    "area_km2": 272.5,
+    "elev_mean_m": 33.3,
+    "slope_mean_deg": 1.0,
+    "q_base_mean_m3s": 2.9,
+    "q_base_max_m3s": 10.48
+  },
+  {
+    "hybas_id": 5080140980,
+    "lat": 0.9862,
+    "lon": 101.297,
+    "area_km2": 230.1,
+    "elev_mean_m": 32.3,
+    "slope_mean_deg": 0.8,
+    "q_base_mean_m3s": 1.78,
+    "q_base_max_m3s": 3.2
+  },
+  {
+    "hybas_id": 5080145110,
+    "lat": 0.5426,
+    "lon": 100.9231,
+    "area_km2": 2273.5,
+    "elev_mean_m": 63.2,
+    "slope_mean_deg": 1.1,
+    "q_base_mean_m3s": 14.55,
+    "q_base_max_m3s": 97.45
+  },
+  {
+    "hybas_id": 5080145050,
+    "lat": 0.7837,
+    "lon": 100.9868,
+    "area_km2": 2290.1,
+    "elev_mean_m": 38.0,
+    "slope_mean_deg": 0.6,
+    "q_base_mean_m3s": 19.08,
+    "q_base_max_m3s": 96.67
+  },
+  {
+    "hybas_id": 5080140790,
+    "lat": 0.9965,
+    "lon": 101.112,
+    "area_km2": 603.5,
+    "elev_mean_m": 31.6,
+    "slope_mean_deg": 0.7,
+    "q_base_mean_m3s": 3.67,
+    "q_base_max_m3s": 20.69
+  },
+  {
+    "hybas_id": 5080148900,
+    "lat": 0.3664,
+    "lon": 102.167,
+    "area_km2": 2495.9,
+    "elev_mean_m": 22.7,
+    "slope_mean_deg": 0.8,
+    "q_base_mean_m3s": 264.25,
+    "q_base_max_m3s": 617.29
+  },
+  {
+    "hybas_id": 5080147520,
+    "lat": 0.2352,
+    "lon": 101.8843,
+    "area_km2": 233.3,
+    "elev_mean_m": 21.6,
+    "slope_mean_deg": 0.7,
+    "q_base_mean_m3s": 51.02,
+    "q_base_max_m3s": 104.3
+  },
+  {
+    "hybas_id": 5080147560,
+    "lat": 0.1736,
+    "lon": 101.6731,
+    "area_km2": 1322.0,
+    "elev_mean_m": 49.8,
+    "slope_mean_deg": 0.9,
+    "q_base_mean_m3s": 65.24,
+    "q_base_max_m3s": 501.26
+  },
+  {
+    "hybas_id": 5080149110,
+    "lat": 0.0319,
+    "lon": 101.7462,
+    "area_km2": 421.7,
+    "elev_mean_m": 58.4,
+    "slope_mean_deg": 1.0,
+    "q_base_mean_m3s": 4.26,
+    "q_base_max_m3s": 14.43
+  },
+  {
+    "hybas_id": 5080149120,
+    "lat": 0.1127,
+    "lon": 101.9356,
+    "area_km2": 535.3,
+    "elev_mean_m": 34.3,
+    "slope_mean_deg": 0.8,
+    "q_base_mean_m3s": 24.58,
+    "q_base_max_m3s": 82.13
+  },
+  {
+    "hybas_id": 5080147990,
+    "lat": 0.3452,
+    "lon": 101.2322,
+    "area_km2": 1751.0,
+    "elev_mean_m": 53.4,
+    "slope_mean_deg": 1.3,
+    "q_base_mean_m3s": 60.84,
+    "q_base_max_m3s": 172.59
+  },
+  {
+    "hybas_id": 5080148020,
+    "lat": 0.1895,
+    "lon": 101.5874,
+    "area_km2": 220.3,
+    "elev_mean_m": 27.9,
+    "slope_mean_deg": 0.6,
+    "q_base_mean_m3s": 157.47,
+    "q_base_max_m3s": 281.86
+  },
+  {
+    "hybas_id": 5080149850,
+    "lat": 0.0345,
+    "lon": 101.9399,
+    "area_km2": 12.2,
+    "elev_mean_m": 20.5,
+    "slope_mean_deg": 0.7,
+    "q_base_mean_m3s": 54.58,
+    "q_base_max_m3s": 54.58
+  },
+  {
+    "hybas_id": 5080149790,
+    "lat": -0.0154,
+    "lon": 102.0619,
+    "area_km2": 336.1,
+    "elev_mean_m": 18.7,
+    "slope_mean_deg": 0.9,
+    "q_base_mean_m3s": 10.24,
+    "q_base_max_m3s": 10.24
+  },
+  {
+    "hybas_id": 5080150200,
+    "lat": -0.0765,
+    "lon": 101.9663,
+    "area_km2": 186.6,
+    "elev_mean_m": 45.0,
+    "slope_mean_deg": 1.1,
+    "q_base_mean_m3s": 15.49,
+    "q_base_max_m3s": 44.83
+  },
+  {
+    "hybas_id": 5080150190,
+    "lat": -0.076,
+    "lon": 101.8283,
+    "area_km2": 283.0,
+    "elev_mean_m": 66.4,
+    "slope_mean_deg": 1.1,
+    "q_base_mean_m3s": 3.64,
+    "q_base_max_m3s": 9.36
+  },
+  {
+    "hybas_id": 5080148770,
+    "lat": 0.1799,
+    "lon": 101.3895,
+    "area_km2": 584.4,
+    "elev_mean_m": 40.0,
+    "slope_mean_deg": 0.8,
+    "q_base_mean_m3s": 86.59,
+    "q_base_max_m3s": 264.54
+  },
+  {
+    "hybas_id": 5080148820,
+    "lat": 0.0319,
+    "lon": 101.4867,
+    "area_km2": 246.2,
+    "elev_mean_m": 69.7,
+    "slope_mean_deg": 1.1,
+    "q_base_mean_m3s": 3.8,
+    "q_base_max_m3s": 9.27
+  },
+  {
+    "hybas_id": 5080151470,
+    "lat": -0.2378,
+    "lon": 101.8409,
+    "area_km2": 702.3,
+    "elev_mean_m": 95.4,
+    "slope_mean_deg": 1.4,
+    "q_base_mean_m3s": 3.94,
+    "q_base_max_m3s": 20.01
+  },
+  {
+    "hybas_id": 5080151480,
+    "lat": -0.2524,
+    "lon": 102.0356,
+    "area_km2": 516.0,
+    "elev_mean_m": 103.0,
+    "slope_mean_deg": 1.5,
+    "q_base_mean_m3s": 1.08,
+    "q_base_max_m3s": 1.35
+  },
+  {
+    "hybas_id": 5080149330,
+    "lat": 0.1099,
+    "lon": 101.2816,
+    "area_km2": 29.8,
+    "elev_mean_m": 28.9,
+    "slope_mean_deg": 1.0,
+    "q_base_mean_m3s": 191.85,
+    "q_base_max_m3s": 192.16
+  },
+  {
+    "hybas_id": 5080149370,
+    "lat": -0.2175,
+    "lon": 101.4666,
+    "area_km2": 1277.1,
+    "elev_mean_m": 81.4,
+    "slope_mean_deg": 1.2,
+    "q_base_mean_m3s": 13.61,
+    "q_base_max_m3s": 48.61
+  },
+  {
+    "hybas_id": 5080149630,
+    "lat": 0.0661,
+    "lon": 101.1777,
+    "area_km2": 245.7,
+    "elev_mean_m": 74.8,
+    "slope_mean_deg": 2.2,
+    "q_base_mean_m3s": 62.46,
+    "q_base_max_m3s": 164.92
+  },
+  {
+    "hybas_id": 5080149590,
+    "lat": 0.1844,
+    "lon": 101.0855,
+    "area_km2": 626.4,
+    "elev_mean_m": 125.5,
+    "slope_mean_deg": 4.0,
+    "q_base_mean_m3s": 7.19,
+    "q_base_max_m3s": 25.9
+  },
+  {
+    "hybas_id": 5080150570,
+    "lat": -0.3344,
+    "lon": 101.2575,
+    "area_km2": 1574.1,
+    "elev_mean_m": 187.5,
+    "slope_mean_deg": 4.7,
+    "q_base_mean_m3s": 14.93,
+    "q_base_max_m3s": 64.45
+  },
+  {
+    "hybas_id": 5080150560,
+    "lat": -0.1229,
+    "lon": 100.9783,
+    "area_km2": 2245.2,
+    "elev_mean_m": 291.8,
+    "slope_mean_deg": 8.7,
+    "q_base_mean_m3s": 11.52,
+    "q_base_max_m3s": 90.18
+  },
+  {
+    "hybas_id": 5080147980,
+    "lat": 0.2736,
+    "lon": 100.5522,
+    "area_km2": 1511.7,
+    "elev_mean_m": 334.5,
+    "slope_mean_deg": 8.1,
+    "q_base_mean_m3s": 9.06,
+    "q_base_max_m3s": 57.34
+  },
+  {
+    "hybas_id": 5080148000,
+    "lat": 0.0731,
+    "lon": 100.6313,
+    "area_km2": 1084.8,
+    "elev_mean_m": 514.9,
+    "slope_mean_deg": 10.5,
+    "q_base_mean_m3s": 11.27,
+    "q_base_max_m3s": 43.71
+  },
+  {
+    "hybas_id": 5080154210,
+    "lat": -0.4392,
+    "lon": 102.2729,
+    "area_km2": 2608.9,
+    "elev_mean_m": 85.5,
+    "slope_mean_deg": 1.1,
+    "q_base_mean_m3s": 0.0,
+    "q_base_max_m3s": 0.0
+  },
+  {
+    "hybas_id": 5080154660,
+    "lat": -0.4642,
+    "lon": 101.8132,
+    "area_km2": 660.5,
+    "elev_mean_m": 68.3,
+    "slope_mean_deg": 1.2,
+    "q_base_mean_m3s": 173.42,
+    "q_base_max_m3s": 429.61
+  },
+  {
+    "hybas_id": 5080154670,
+    "lat": -0.7563,
+    "lon": 101.7743,
+    "area_km2": 1817.3,
+    "elev_mean_m": 108.3,
+    "slope_mean_deg": 2.0,
+    "q_base_mean_m3s": 13.24,
+    "q_base_max_m3s": 70.03
+  },
+  {
+    "hybas_id": 5080154010,
+    "lat": -0.3587,
+    "lon": 101.6531,
+    "area_km2": 205.2,
+    "elev_mean_m": 88.6,
+    "slope_mean_deg": 1.1,
+    "q_base_mean_m3s": 2.01,
+    "q_base_max_m3s": 4.37
+  },
+  {
+    "hybas_id": 5080154110,
+    "lat": -0.5784,
+    "lon": 101.5089,
+    "area_km2": 993.3,
+    "elev_mean_m": 118.3,
+    "slope_mean_deg": 2.2,
+    "q_base_mean_m3s": 174.54,
+    "q_base_max_m3s": 403.26
+  },
+  {
+    "hybas_id": 5080155410,
+    "lat": -0.61,
+    "lon": 101.2665,
+    "area_km2": 46.0,
+    "elev_mean_m": 278.4,
+    "slope_mean_deg": 9.6,
+    "q_base_mean_m3s": 239.59,
+    "q_base_max_m3s": 359.49
+  },
+  {
+    "hybas_id": 5080155450,
+    "lat": -0.7345,
+    "lon": 101.3768,
+    "area_km2": 210.4,
+    "elev_mean_m": 208.7,
+    "slope_mean_deg": 6.8,
+    "q_base_mean_m3s": 3.79,
+    "q_base_max_m3s": 9.2
+  },
+  {
+    "hybas_id": 5080155480,
+    "lat": -0.5432,
+    "lon": 101.0704,
+    "area_km2": 483.6,
+    "elev_mean_m": 406.5,
+    "slope_mean_deg": 11.2,
+    "q_base_mean_m3s": 124.78,
+    "q_base_max_m3s": 344.21
+  },
+  {
+    "hybas_id": 5080155530,
+    "lat": -0.7088,
+    "lon": 101.2242,
+    "area_km2": 299.4,
+    "elev_mean_m": 308.4,
+    "slope_mean_deg": 8.2,
+    "q_base_mean_m3s": 4.26,
+    "q_base_max_m3s": 13.69
+  },
+  {
+    "hybas_id": 5080155520,
+    "lat": -0.7106,
+    "lon": 101.0778,
+    "area_km2": 201.1,
+    "elev_mean_m": 440.7,
+    "slope_mean_deg": 10.0,
+    "q_base_mean_m3s": 3.67,
+    "q_base_max_m3s": 9.9
+  },
+  {
+    "hybas_id": 5080155510,
+    "lat": -0.6423,
+    "lon": 100.9712,
+    "area_km2": 15.1,
+    "elev_mean_m": 337.6,
+    "slope_mean_deg": 14.2,
+    "q_base_mean_m3s": 314.02,
+    "q_base_max_m3s": 314.02
+  },
+  {
+    "hybas_id": 5080155630,
+    "lat": -0.5117,
+    "lon": 100.9054,
+    "area_km2": 351.2,
+    "elev_mean_m": 477.1,
+    "slope_mean_deg": 9.5,
+    "q_base_mean_m3s": 40.87,
+    "q_base_max_m3s": 233.51
+  },
+  {
+    "hybas_id": 5080155670,
+    "lat": -0.8585,
+    "lon": 100.9319,
+    "area_km2": 1414.7,
+    "elev_mean_m": 675.8,
+    "slope_mean_deg": 10.1,
+    "q_base_mean_m3s": 9.07,
+    "q_base_max_m3s": 80.17
+  },
+  {
+    "hybas_id": 5080155030,
+    "lat": -0.6521,
+    "lon": 100.6195,
+    "area_km2": 2249.4,
+    "elev_mean_m": 724.1,
+    "slope_mean_deg": 8.3,
+    "q_base_mean_m3s": 17.2,
+    "q_base_max_m3s": 131.4
+  },
+  {
+    "hybas_id": 5080154960,
+    "lat": -0.2525,
+    "lon": 100.6202,
+    "area_km2": 2214.9,
+    "elev_mean_m": 753.8,
+    "slope_mean_deg": 8.5,
+    "q_base_mean_m3s": 16.06,
+    "q_base_max_m3s": 86.04
+  },
+  {
+    "hybas_id": 5080168000,
+    "lat": -2.1141,
+    "lon": 102.3864,
+    "area_km2": 1615.6,
+    "elev_mean_m": 379.7,
+    "slope_mean_deg": 9.8,
+    "q_base_mean_m3s": 0.0,
+    "q_base_max_m3s": 0.0
+  },
+  {
+    "hybas_id": 5080164610,
+    "lat": -1.9237,
+    "lon": 101.9463,
+    "area_km2": 1367.9,
+    "elev_mean_m": 948.1,
+    "slope_mean_deg": 14.4,
+    "q_base_mean_m3s": 6.69,
+    "q_base_max_m3s": 23.48
+  },
+  {
+    "hybas_id": 5080167320,
+    "lat": -2.0807,
+    "lon": 101.9747,
+    "area_km2": 662.2,
+    "elev_mean_m": 620.4,
+    "slope_mean_deg": 14.0,
+    "q_base_mean_m3s": 3.38,
+    "q_base_max_m3s": 7.04
+  },
+  {
+    "hybas_id": 5080162500,
+    "lat": -1.3684,
+    "lon": 102.1167,
+    "area_km2": 647.0,
+    "elev_mean_m": 106.6,
+    "slope_mean_deg": 1.1,
+    "q_base_mean_m3s": 1.85,
+    "q_base_max_m3s": 2.47
+  },
+  {
+    "hybas_id": 5080161400,
+    "lat": -1.1161,
+    "lon": 102.1252,
+    "area_km2": 1993.3,
+    "elev_mean_m": 121.7,
+    "slope_mean_deg": 1.2,
+    "q_base_mean_m3s": 3.12,
+    "q_base_max_m3s": 8.59
+  },
+  {
+    "hybas_id": 5080162920,
+    "lat": -1.7446,
+    "lon": 102.0349,
+    "area_km2": 1191.0,
+    "elev_mean_m": 742.1,
+    "slope_mean_deg": 11.3,
+    "q_base_mean_m3s": 4.57,
+    "q_base_max_m3s": 9.6
+  },
+  {
+    "hybas_id": 5080169400,
+    "lat": -2.4912,
+    "lon": 102.0127,
+    "area_km2": 687.0,
+    "elev_mean_m": 1492.6,
+    "slope_mean_deg": 9.7,
+    "q_base_mean_m3s": 1.33,
+    "q_base_max_m3s": 2.74
+  },
+  {
+    "hybas_id": 5080169250,
+    "lat": -2.377,
+    "lon": 101.9512,
+    "area_km2": 220.4,
+    "elev_mean_m": 1136.8,
+    "slope_mean_deg": 7.5,
+    "q_base_mean_m3s": 1.2,
+    "q_base_max_m3s": 2.02
+  },
+  {
+    "hybas_id": 5080168360,
+    "lat": -2.3294,
+    "lon": 101.9359,
+    "area_km2": 285.5,
+    "elev_mean_m": 1232.4,
+    "slope_mean_deg": 7.8,
+    "q_base_mean_m3s": 2.44,
+    "q_base_max_m3s": 5.56
+  },
+  {
+    "hybas_id": 5080162180,
+    "lat": -1.6197,
+    "lon": 101.902,
+    "area_km2": 810.3,
+    "elev_mean_m": 318.2,
+    "slope_mean_deg": 6.9,
+    "q_base_mean_m3s": 3.87,
+    "q_base_max_m3s": 20.05
+  },
+  {
+    "hybas_id": 5080162150,
+    "lat": -1.4278,
+    "lon": 101.9151,
+    "area_km2": 425.7,
+    "elev_mean_m": 127.4,
+    "slope_mean_deg": 1.6,
+    "q_base_mean_m3s": 19.03,
+    "q_base_max_m3s": 70.88
+  },
+  {
+    "hybas_id": 5080168340,
+    "lat": -2.2655,
+    "lon": 101.8396,
+    "area_km2": 260.1,
+    "elev_mean_m": 737.1,
+    "slope_mean_deg": 6.6,
+    "q_base_mean_m3s": 24.26,
+    "q_base_max_m3s": 75.41
+  },
+  {
+    "hybas_id": 5080168350,
+    "lat": -2.2783,
+    "lon": 101.8993,
+    "area_km2": 202.7,
+    "elev_mean_m": 650.3,
+    "slope_mean_deg": 5.4,
+    "q_base_mean_m3s": 2.09,
+    "q_base_max_m3s": 3.98
+  },
+  {
+    "hybas_id": 5080168320,
+    "lat": -2.1025,
+    "lon": 101.715,
+    "area_km2": 196.6,
+    "elev_mean_m": 968.0,
+    "slope_mean_deg": 12.7,
+    "q_base_mean_m3s": 2.76,
+    "q_base_max_m3s": 6.78
+  },
+  {
+    "hybas_id": 5080168380,
+    "lat": -2.2151,
+    "lon": 101.6425,
+    "area_km2": 906.3,
+    "elev_mean_m": 1002.8,
+    "slope_mean_deg": 8.8,
+    "q_base_mean_m3s": 19.06,
+    "q_base_max_m3s": 62.18
+  },
+  {
+    "hybas_id": 5080161880,
+    "lat": -1.7138,
+    "lon": 101.577,
+    "area_km2": 966.3,
+    "elev_mean_m": 864.2,
+    "slope_mean_deg": 7.5,
+    "q_base_mean_m3s": 9.77,
+    "q_base_max_m3s": 41.72
+  },
+  {
+    "hybas_id": 5080161910,
+    "lat": -1.6631,
+    "lon": 101.7318,
+    "area_km2": 438.4,
+    "elev_mean_m": 619.0,
+    "slope_mean_deg": 6.8,
+    "q_base_mean_m3s": 7.23,
+    "q_base_max_m3s": 18.64
+  },
+  {
+    "hybas_id": 5080159720,
+    "lat": -1.1519,
+    "lon": 101.9158,
+    "area_km2": 147.5,
+    "elev_mean_m": 83.9,
+    "slope_mean_deg": 0.9,
+    "q_base_mean_m3s": 218.78,
+    "q_base_max_m3s": 439.68
+  },
+  {
+    "hybas_id": 5080159770,
+    "lat": -1.4266,
+    "lon": 101.6404,
+    "area_km2": 1480.5,
+    "elev_mean_m": 348.0,
+    "slope_mean_deg": 3.6,
+    "q_base_mean_m3s": 15.49,
+    "q_base_max_m3s": 71.07
+  },
+  {
+    "hybas_id": 5080167830,
+    "lat": -1.9803,
+    "lon": 101.3769,
+    "area_km2": 723.9,
+    "elev_mean_m": 1217.4,
+    "slope_mean_deg": 9.2,
+    "q_base_mean_m3s": 7.83,
+    "q_base_max_m3s": 29.05
+  },
+  {
+    "hybas_id": 5080167850,
+    "lat": -2.1853,
+    "lon": 101.4512,
+    "area_km2": 186.8,
+    "elev_mean_m": 1273.9,
+    "slope_mean_deg": 9.0,
+    "q_base_mean_m3s": 2.16,
+    "q_base_max_m3s": 5.82
+  },
+  {
+    "hybas_id": 5080159100,
+    "lat": -0.9857,
+    "lon": 101.6972,
+    "area_km2": 606.8,
+    "elev_mean_m": 130.4,
+    "slope_mean_deg": 2.9,
+    "q_base_mean_m3s": 138.29,
+    "q_base_max_m3s": 361.44
+  },
+  {
+    "hybas_id": 5080159140,
+    "lat": -1.191,
+    "lon": 101.5834,
+    "area_km2": 1383.9,
+    "elev_mean_m": 171.2,
+    "slope_mean_deg": 2.2,
+    "q_base_mean_m3s": 12.1,
+    "q_base_max_m3s": 72.03
+  },
+  {
+    "hybas_id": 5080157830,
+    "lat": -1.0502,
+    "lon": 101.3114,
+    "area_km2": 992.9,
+    "elev_mean_m": 304.6,
+    "slope_mean_deg": 5.9,
+    "q_base_mean_m3s": 63.92,
+    "q_base_max_m3s": 296.85
+  },
+  {
+    "hybas_id": 5080157820,
+    "lat": -0.8736,
+    "lon": 101.2993,
+    "area_km2": 725.9,
+    "elev_mean_m": 357.2,
+    "slope_mean_deg": 7.8,
+    "q_base_mean_m3s": 6.93,
+    "q_base_max_m3s": 34.76
+  },
+  {
+    "hybas_id": 5080159940,
+    "lat": -1.5802,
+    "lon": 101.3152,
+    "area_km2": 1262.4,
+    "elev_mean_m": 1048.2,
+    "slope_mean_deg": 8.2,
+    "q_base_mean_m3s": 15.3,
+    "q_base_max_m3s": 68.19
+  },
+  {
+    "hybas_id": 5080159930,
+    "lat": -1.249,
+    "lon": 101.3263,
+    "area_km2": 88.6,
+    "elev_mean_m": 266.2,
+    "slope_mean_deg": 6.3,
+    "q_base_mean_m3s": 133.96,
+    "q_base_max_m3s": 174.58
+  },
+  {
+    "hybas_id": 5080160570,
+    "lat": -1.2441,
+    "lon": 101.2683,
+    "area_km2": 24.4,
+    "elev_mean_m": 356.4,
+    "slope_mean_deg": 8.4,
+    "q_base_mean_m3s": 151.11,
+    "q_base_max_m3s": 151.65
+  },
+  {
+    "hybas_id": 5080160710,
+    "lat": -1.4107,
+    "lon": 101.2504,
+    "area_km2": 313.3,
+    "elev_mean_m": 529.8,
+    "slope_mean_deg": 10.3,
+    "q_base_mean_m3s": 4.64,
+    "q_base_max_m3s": 17.08
+  },
+  {
+    "hybas_id": 5080160440,
+    "lat": -1.2525,
+    "lon": 101.2404,
+    "area_km2": 14.3,
+    "elev_mean_m": 401.5,
+    "slope_mean_deg": 11.9,
+    "q_base_mean_m3s": 68.37,
+    "q_base_max_m3s": 68.37
+  },
+  {
+    "hybas_id": 5080160560,
+    "lat": -1.3806,
+    "lon": 101.0217,
+    "area_km2": 1342.8,
+    "elev_mean_m": 1052.1,
+    "slope_mean_deg": 13.7,
+    "q_base_mean_m3s": 12.2,
+    "q_base_max_m3s": 81.68
+  },
+  {
+    "hybas_id": 5080160320,
+    "lat": -1.1627,
+    "lon": 100.9714,
+    "area_km2": 669.8,
+    "elev_mean_m": 1088.0,
+    "slope_mean_deg": 12.2,
+    "q_base_mean_m3s": 11.77,
+    "q_base_max_m3s": 42.31
+  },
+  {
+    "hybas_id": 5080160270,
+    "lat": -1.0945,
+    "lon": 101.0853,
+    "area_km2": 431.8,
+    "elev_mean_m": 846.1,
+    "slope_mean_deg": 13.8,
+    "q_base_mean_m3s": 8.57,
+    "q_base_max_m3s": 25.12
+  },
+  {
+    "hybas_id": 5080005850,
+    "lat": -2.9072,
+    "lon": 100.2348,
+    "area_km2": 1706.6,
+    "elev_mean_m": 70.9,
+    "slope_mean_deg": 3.2,
+    "q_base_mean_m3s": 1.6,
+    "q_base_max_m3s": 6.47
+  },
+  {
+    "hybas_id": 5080005900,
+    "lat": -2.199,
+    "lon": 99.6691,
+    "area_km2": 696.0,
+    "elev_mean_m": 67.5,
+    "slope_mean_deg": 3.6,
+    "q_base_mean_m3s": 1.82,
+    "q_base_max_m3s": 5.97
+  },
+  {
+    "hybas_id": 5080005920,
+    "lat": -1.614,
+    "lon": 98.9431,
+    "area_km2": 595.3,
+    "elev_mean_m": 108.1,
+    "slope_mean_deg": 5.4,
+    "q_base_mean_m3s": 4.86,
+    "q_base_max_m3s": 14.36
+  },
+  {
+    "hybas_id": 5080005970,
+    "lat": -1.4005,
+    "lon": 98.8249,
+    "area_km2": 378.2,
+    "elev_mean_m": 91.4,
+    "slope_mean_deg": 4.7,
+    "q_base_mean_m3s": 6.79,
+    "q_base_max_m3s": 35.19
+  },
+  {
+    "hybas_id": 5080005980,
+    "lat": -1.2977,
+    "lon": 98.6721,
+    "area_km2": 129.4,
+    "elev_mean_m": 64.6,
+    "slope_mean_deg": 4.1,
+    "q_base_mean_m3s": 1.21,
+    "q_base_max_m3s": 1.76
+  },
+  {
+    "hybas_id": 5080005990,
+    "lat": -1.2355,
+    "lon": 98.7272,
+    "area_km2": 264.1,
+    "elev_mean_m": 97.1,
+    "slope_mean_deg": 5.2,
+    "q_base_mean_m3s": 6.75,
+    "q_base_max_m3s": 25.0
+  },
+  {
+    "hybas_id": 5080006000,
+    "lat": -1.0549,
+    "lon": 98.8032,
+    "area_km2": 802.6,
+    "elev_mean_m": 80.6,
+    "slope_mean_deg": 3.6,
+    "q_base_mean_m3s": 5.94,
+    "q_base_max_m3s": 25.25
+  },
+  {
+    "hybas_id": 5080006030,
+    "lat": -1.2135,
+    "lon": 98.8868,
+    "area_km2": 285.6,
+    "elev_mean_m": 108.1,
+    "slope_mean_deg": 4.9,
+    "q_base_mean_m3s": 6.93,
+    "q_base_max_m3s": 27.43
+  },
+  {
+    "hybas_id": 5080006040,
+    "lat": -1.3455,
+    "lon": 99.0271,
+    "area_km2": 646.2,
+    "elev_mean_m": 68.1,
+    "slope_mean_deg": 3.6,
+    "q_base_mean_m3s": 4.1,
+    "q_base_max_m3s": 15.92
+  },
+  {
+    "hybas_id": 5080006090,
+    "lat": -1.5295,
+    "lon": 99.0718,
+    "area_km2": 369.9,
+    "elev_mean_m": 88.4,
+    "slope_mean_deg": 4.3,
+    "q_base_mean_m3s": 7.47,
+    "q_base_max_m3s": 25.09
+  },
+  {
+    "hybas_id": 5080006100,
+    "lat": -1.7051,
+    "lon": 99.1781,
+    "area_km2": 574.4,
+    "elev_mean_m": 58.6,
+    "slope_mean_deg": 3.2,
+    "q_base_mean_m3s": 3.85,
+    "q_base_max_m3s": 17.07
+  },
+  {
+    "hybas_id": 5080006120,
+    "lat": -0.1857,
+    "lon": 98.4984,
+    "area_km2": 1379.0,
+    "elev_mean_m": 46.5,
+    "slope_mean_deg": 2.0,
+    "q_base_mean_m3s": 1.23,
+    "q_base_max_m3s": 4.08
+  }
+]

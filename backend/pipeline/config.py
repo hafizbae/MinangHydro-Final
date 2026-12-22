@@ -27,7 +27,6 @@ for _d in (RAW_DIR, OUTPUT_DIR, ARSIP_DIR, HIST_DIR):
     _d.mkdir(parents=True, exist_ok=True)
 
 # Ubah rentang prakiraan menjadi 5 hari penuh (0–120 jam, 41 langkah per 3 jam)
-FORECAST_STEPS = list(range(0, 121, 3))
 
 # Aturan retensi (dalam hari kalender WIB)
 ARSIP_FORECAST_KEEP_DAYS = 3   # 6 Des menyimpan 6, 5, 4, 3 Des (2 Des dihapus)

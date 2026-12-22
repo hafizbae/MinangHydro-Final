@@ -25,6 +25,7 @@ from .render import (
     tulis_bingkai_skalar,
 )
 from .unduh import run_terbaru, unduh_grib
+from .hidrologi import proses_hidrologi_das
 
 
 def nama_variabel(lapisan: dict) -> list[str]:
@@ -144,6 +145,10 @@ def olah_potensi_banjir(kunci: str, run: dt.datetime, langkah: list[int]) -> lis
         )
         hasil.append(ket)
         print(f"  f{fstep:03d}  {ket['valid_time']}  potensi maksimum {ket['value_max']}%")
+    try:
+        proses_hidrologi_das(run, riwayat_hujan)
+    except Exception as e:
+        print(f" ! lewati hidrologi DAS: {e}")
     return hasil
 
 def olah_kerentanan_medan(kunci: str, run: dt.datetime, langkah: list[int]) -> list[dict]:

@@ -325,5 +325,135 @@
   <script src="https://unpkg.com/leaflet-velocity@1.7.0/dist/leaflet-velocity.min.js"></script>
   <script src="sisi.js" defer></script>
   <script src="app.js"></script>
+
+<style>
+  #nav-hidro-btn {
+    position: fixed; top: 62px; right: 14px; z-index: 820;
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 7px 12px; border-radius: 999px;
+    background: rgba(11, 22, 36, 0.86); backdrop-filter: blur(8px);
+    border: 1px solid rgba(33, 207, 192, 0.5);
+    color: #e9f5ff; text-decoration: none;
+    font: 700 11.5px/1 'Geologica', system-ui, sans-serif;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+    transition: background .15s, border-color .15s, transform .15s;
+  }
+  #nav-hidro-btn:hover { background: rgba(20, 44, 70, 0.95); border-color: #21cfc0; transform: translateY(-1px); }
+  #nav-hidro-btn .nh-dot { width: 7px; height: 7px; border-radius: 50%; background: #21cfc0; }
+  @media (max-width: 640px) {
+    #nav-hidro-btn { top: 58px; right: 10px; padding: 6px 10px; font-size: 10.5px; }
+  }
+</style>
+<a id="nav-hidro-btn" href="hidro.html" title="Buka Analisis DAS & Simulator Energi Hidro">
+  <span class="nh-dot" aria-hidden="true"></span>
+  <span>Analisis DAS &amp; Hidro</span>
+</a>
+
+<style id="nav-hidro-fix-css">
+  #nav-hidro-btn {
+    top: 118px;
+    right: 14px;
+    z-index: 820;
+    white-space: nowrap;
+  }
+  @media (max-width: 640px) {
+    #nav-hidro-btn {
+      top: 112px;
+      right: 10px;
+    }
+  }
+</style>
+<script id="nav-hidro-pos-js">
+(function () {
+  function targetEl() {
+    var list = [".zoom-baris", ".alat", ".search-wrap"];
+    for (var i = 0; i < list.length; i++) {
+      var el = document.querySelector(list[i]);
+      if (el) {
+        var r = el.getBoundingClientRect();
+        if (r.width > 0 && r.height > 0) return el;
+      }
+    }
+    return null;
+  }
+  function posNavHidro() {
+    var btn = document.getElementById("nav-hidro-btn");
+    var ref = targetEl();
+    if (!btn || !ref) return;
+    var r = ref.getBoundingClientRect();
+    var gap = window.innerWidth <= 640 ? 8 : 10;
+    btn.style.top = Math.round(r.bottom + gap) + "px";
+    btn.style.right = Math.max(8, Math.round(window.innerWidth - r.right)) + "px";
+  }
+  function init() {
+    posNavHidro();
+    window.addEventListener("load", posNavHidro);
+    window.addEventListener("resize", posNavHidro);
+    document.addEventListener("fullscreenchange", posNavHidro);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(posNavHidro).catch(function () {});
+    }
+    setTimeout(posNavHidro, 300);
+    setTimeout(posNavHidro, 1000);
+    if (typeof ResizeObserver !== "undefined") {
+      var ref = targetEl();
+      if (ref) new ResizeObserver(posNavHidro).observe(ref);
+    }
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
+</script>
+<script src="overlay_das.js"></script>
+
+<style id="nav-about-css">
+  #nav-about-btn {
+    position: fixed; top: 96px; left: 14px; z-index: 820;
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 7px 13px; border-radius: 999px;
+    background: rgba(11, 22, 36, 0.86); backdrop-filter: blur(8px);
+    border: 1px solid rgba(33, 207, 192, 0.45);
+    color: #e9f5ff; text-decoration: none;
+    font: 700 11.5px/1 'Geologica', system-ui, sans-serif;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+    transition: background .15s, border-color .15s, transform .15s;
+  }
+  #nav-about-btn:hover { background: rgba(20, 44, 70, 0.95); border-color: #21cfc0; transform: translateY(-1px); }
+  #nav-about-btn .na-dot { width: 7px; height: 7px; border-radius: 50%; background: #21cfc0; }
+</style>
+<a id="nav-about-btn" href="about.html" title="Tentang MinangHydro & Pengembang">
+  <span class="na-dot" aria-hidden="true"></span>
+  <span>About</span>
+</a>
+<script id="nav-about-js">
+(function () {
+  function place() {
+    var btn = document.getElementById("nav-about-btn");
+    if (!btn) return;
+    var maxB = 0, leftX = 14;
+    [".status", "#par-badge", "#fresh-badge"].forEach(function (sel) {
+      var el = document.querySelector(sel);
+      if (!el) return;
+      var r = el.getBoundingClientRect();
+      if (r.width > 0 && r.height > 0 && r.bottom < 240) {
+        if (r.bottom > maxB) maxB = r.bottom;
+        leftX = Math.max(8, Math.round(r.left));
+      }
+    });
+    if (maxB > 0) {
+      btn.style.top = Math.round(maxB + 8) + "px";
+      btn.style.left = leftX + "px";
+    }
+  }
+  window.addEventListener("load", place);
+  window.addEventListener("resize", place);
+  setTimeout(place, 400);
+  setTimeout(place, 1200);
+  setTimeout(place, 2500);
+})();
+</script>
 </body>
 </html>

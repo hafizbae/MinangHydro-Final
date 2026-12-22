@@ -7,6 +7,7 @@ frontend/data/output/gfs/*
 # GRIB mentah, sementara, dihapus sendiri sesudah diolah.
 backend/data/*
 !backend/data/demnas_sumbar.npz
+!backend/data/das_meta_sumbar.json
 
 # Bawaan Python
 __pycache__/
@@ -17,3 +18,5 @@ venv/
 *.bak*
 frontend/data/output/gfs_arsip/
 frontend/data/output/gfs_hist/
+
+MINANGHYDRO_*.txt

@@ -1000,6 +1000,11 @@ function jarakSelDerajat(region) {
 
 // Pane heatmap kecepatan angin: di atas peta dasar (z200), di bawah partikel
 // (overlayPane z400) & label (z650). Ini "kontur warna" ala BMKG Signature.
+
+/* __MH_OVERLAY_DAS_HOOK_MAP__ */
+window.__MH_MAP = map;
+window.__MH_GET_TIME = function () { try { return (typeof frames !== 'undefined' && frames && frames[current] && frames[current].valid_time) || null; } catch (_) { return null; } };
+/* __MH_OVERLAY_DAS_HOOK_MAP_END__ */
 const speedPane = map.createPane("speed");
 speedPane.style.zIndex = 350;
 speedPane.style.pointerEvents = "none";
@@ -1728,6 +1733,10 @@ async function showFrame(i) {
   if (tm) tm.style.setProperty("--tl-isi", (frames.length > 1 ? current / (frames.length - 1) * 100 : 0).toFixed(2) + "%");
   muatDuluBingkaiBerikut();   // ancang ancang, biar putaran tidak tersendat
   updateHash();
+/* __MH_OVERLAY_DAS_HOOK_FRAME__ */
+if (typeof window.__mhDasOnFrame === 'function') { try { window.__mhDasOnFrame(frame && frame.valid_time, current); } catch (_) {} }
+/* __MH_OVERLAY_DAS_HOOK_FRAME_END__ */
+
 }
 
 /* MAIN DAN BERHENTI, satu pintu.

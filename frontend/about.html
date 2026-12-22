@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>About — MinangHydro</title>
+  <style>
+    :root {
+      --bg: #040b14;
+      --surface: rgba(9, 22, 36, 0.80);
+      --surface-strong: rgba(11, 28, 46, 0.90);
+      --border: rgba(33, 207, 192, 0.28);
+      --border-soft: rgba(148, 163, 184, 0.18);
+      --accent: #21cfc0;
+      --accent-hover: #3ce0d2;
+      --text: #f1f5f9;
+      --muted: #9fb2c6;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      min-height: 100%;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .bg-photo {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background: url("img/rumah-gadang.jpg") center 24% / cover no-repeat;
+      opacity: 0.25;
+      filter: saturate(0.75) contrast(1.06);
+    }
+    .bg-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(
+        180deg,
+        rgba(4, 11, 20, 0.72) 0%,
+        rgba(4, 11, 20, 0.54) 36%,
+        rgba(4, 11, 20, 0.88) 78%,
+        rgba(4, 11, 20, 0.98) 100%
+      );
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 36px;
+      background: rgba(4, 13, 24, 0.88);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #0ea5b7, #21cfc0);
+      color: #03131d;
+      font-weight: 800;
+      font-size: 14px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .brand-title { font-size: 15px; font-weight: 800; letter-spacing: 0.4px; }
+    .brand-sub { font-size: 11px; color: var(--accent); }
+    nav { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+    nav a {
+      text-decoration: none;
+      color: #cbd5e1;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      transition: 0.16s ease;
+    }
+    nav a:hover { color: var(--text); background: rgba(255, 255, 255, 0.06); }
+    nav a.active {
+      color: var(--accent);
+      background: rgba(33, 207, 192, 0.12);
+      border-color: rgba(33, 207, 192, 0.6);
+    }
+    main { max-width: 1100px; margin: 0 auto; padding: 52px 28px 36px; }
+    .pill {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(33, 207, 192, 0.55);
+      background: rgba(33, 207, 192, 0.09);
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    h1 {
+      font-size: clamp(32px, 5vw, 48px);
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      line-height: 1.12;
+      margin-bottom: 12px;
+    }
+    .hero-desc {
+      max-width: 720px;
+      font-size: 17px;
+      color: #d6e2ee;
+      margin-bottom: 28px;
+    }
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, var(--accent), rgba(33, 207, 192, 0.08));
+      margin-bottom: 32px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .card {
+      background: var(--surface);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 26px;
+    }
+    .card-accent { background: var(--surface-strong); border-color: var(--border); }
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+    .card h2 { font-size: 20px; font-weight: 700; margin-bottom: 12px; }
+    .card p { font-size: 14.5px; color: var(--muted); margin-bottom: 14px; }
+    .card p strong { color: var(--text); }
+    .module-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 18px;
+    }
+    .mod-item {
+      padding: 13px 14px;
+      border-radius: 10px;
+      background: rgba(4, 13, 24, 0.65);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+    }
+    .mod-tag {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.7px;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+    .mod-name { font-size: 13.5px; font-weight: 700; margin-top: 3px; color: var(--text); }
+    .profile-head { display: flex; align-items: center; gap: 16px; margin-bottom: 18px; }
+    .avatar {
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #0ea5b7, #0284c7);
+      color: #03131d;
+      font-weight: 800;
+      font-size: 22px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 0 0 3px rgba(33, 207, 192, 0.25);
+    }
+    .dev-name { font-size: 20px; font-weight: 800; color: var(--text); line-height: 1.2; }
+    .dev-nim {
+      display: inline-block;
+      margin-top: 5px;
+      padding: 3px 10px;
+      border-radius: 6px;
+      background: rgba(33, 207, 192, 0.14);
+      border: 1px solid rgba(33, 207, 192, 0.45);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .info-rows {
+      border-top: 1px solid rgba(148, 163, 184, 0.16);
+      padding-top: 14px;
+      display: grid;
+      gap: 12px;
+    }
+    .info-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: #7e96ad;
+      font-weight: 700;
+    }
+    .info-val { font-size: 14px; font-weight: 600; color: var(--text); }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+    .btn {
+      display: inline-block;
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 9px;
+      transition: 0.16s ease;
+    }
+    .btn-primary { background: var(--accent); color: #03151e; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-outline {
+      border: 1px solid rgba(33, 207, 192, 0.55);
+      color: var(--accent);
+      background: rgba(33, 207, 192, 0.06);
+    }
+    .btn-outline:hover { background: rgba(33, 207, 192, 0.16); }
+    footer {
+      max-width: 1100px;
+      margin: 24px auto 0;
+      padding: 18px 28px 34px;
+      border-top: 1px solid rgba(148, 163, 184, 0.12);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+      color: #7b93ab;
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+    @media (max-width: 900px) {
+      header { padding: 14px 20px; flex-direction: column; align-items: flex-start; }
+      .grid, .module-list { grid-template-columns: 1fr; }
+    }
+  
+  /* Logo gambar MinangHydro di header about.html */
+  .brand-icon {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+    overflow: visible !important;
+    width: 40px !important;
+    height: 40px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+  .brand-icon .mh-logo-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+</style>
+  <link rel="icon" type="image/png" href="img/favicon-mh.png?v=mh2" />
+</head>
+<body>
+  <div class="bg-photo" aria-hidden="true"></div>
+  <div class="bg-overlay" aria-hidden="true"></div>
+
+  <header>
+    <a class="brand" href="index.html">
+      <div class="brand-icon"><img class="mh-logo-img" src="img/logo-minanghydro-icon.png?v=mh2" alt="MinangHydro" /></div>
+      <div>
+        <div class="brand-title">MINANGHYDRO</div>
+        <div class="brand-sub">Cuaca, Potensi Banjir &amp; Analisis DAS Sumatera Barat</div>
+      </div>
+    </a>
+    <nav>
+      <a href="index.html">Peta Utama</a>
+      <a href="hidro.html">Analisis DAS &amp; Hidro</a>
+      <a href="about.html" class="active">About</a>
+    </nav>
+  </header>
+
+  <main>
+    <span class="pill">Sumatera Barat &bull; Meteorologi Terapan &amp; Hidrologi</span>
+    <h1>Tentang MinangHydro</h1>
+    <p class="hero-desc">
+      Web peta interaktif untuk memantau prakiraan cuaca, potensi banjir dinamis 0&ndash;96 jam,
+      serta skrining awal potensi energi hidro di wilayah Sumatera Barat.
+    </p>
+    <div class="divider"></div>
+
+    <div class="grid">
+      <section class="card">
+        <div class="eyebrow">Deskripsi Singkat</div>
+        <h2>Integrasi Data Atmosfer, Topografi &amp; DAS</h2>
+        <p>
+          <strong>MinangHydro</strong> menggabungkan faktor pemicu cuaca dinamis dari model
+          <strong>GFS NOAA/NCEP</strong> dengan kondisi medan statis dari
+          <strong>DEMNAS Sumatera Barat</strong> menggunakan pendekatan
+          <em>Dynamic Flood Susceptibility Mapping</em> untuk menandai area yang berpotensi
+          tergenang saat curah hujan meningkat.
+        </p>
+        <p>
+          Pada modul hidrologi, sistem memetakan <strong>148 sub-DAS</strong> dan
+          <strong>6.594 segmen sungai</strong> (Orde Strahler &ge; 2) untuk simulasi respon
+          debit 4 hari serta skrining teoretis energi <em>run-of-river</em> berdasarkan
+          klasifikasi <strong>SNI 8396:2019</strong>.
+        </p>
+
+        <div class="module-list">
+          <div class="mod-item">
+            <div class="mod-tag">Data Cuaca &bull; Dinamis</div>
+            <div class="mod-name">GFS 0&ndash;96 Jam &amp; Arsip 30 Hari</div>
+          </div>
+          <div class="mod-item">
+            <div class="mod-tag">Topografi &bull; Statis</div>
+            <div class="mod-name">DEMNAS (TWI 40%, Elev 35%, Slope 25%)</div>
+          </div>
+          <div class="mod-item">
+            <div class="mod-tag">Hidrologi &bull; Spasial</div>
+            <div class="mod-name">HydroBASINS lev08 &amp; HydroRIVERS</div>
+          </div>
+          <div class="mod-item">
+            <div class="mod-tag">Energi Hidro &bull; Skrining</div>
+            <div class="mod-name">Simulator Turbin SNI 8396:2019</div>
+          </div>
+        </div>
+
+        <div class="actions">
+          <a class="btn btn-primary" href="index.html">Kembali ke Peta Utama</a>
+          <a class="btn btn-outline" href="hidro.html">Buka Analisis DAS &amp; Hidro</a>
+        </div>
+      </section>
+
+      <aside class="card card-accent">
+        <div class="eyebrow">Pengembang</div>
+        <div class="profile-head">
+          <div class="avatar" aria-hidden="true">HF</div>
+          <div>
+            <div class="dev-name">M. Hafiz Fadlurrahman</div>
+            <span class="dev-nim">NIM 123290030</span>
+          </div>
+        </div>
+
+        <div class="info-rows">
+          <div>
+            <div class="info-label">Status &amp; Program Studi</div>
+            <div class="info-val">Mahasiswa Sains Atmosfer dan Keplanetan - Meteorologi Terapan</div>
+          </div>
+          <div>
+            <div class="info-label">Institusi</div>
+            <div class="info-val">Institut Teknologi Sumatera (ITERA)</div>
+          </div>
+          <div>
+            <div class="info-label">Cakupan Proyek</div>
+            <div class="info-val">Prakiraan Cuaca, Potensi Banjir Dinamis &amp; Energi Hidro Sumbar</div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <span>&copy; 2026 MinangHydro &mdash; M. Hafiz Fadlurrahman (123290030)</span>
+    <span>
+      Foto latar:
+      <a href="https://commons.wikimedia.org/wiki/File:Rumah_Gadang,_Istano_Basa_Pagaruyung.jpg" target="_blank" rel="noopener">
+        Istano Basa Pagaruyung
+      </a>
+      oleh Muhammad Ikhsan (Ichan.dgmc),
+      <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>
+    </span>
+  </footer>
+</body>
+</html>
