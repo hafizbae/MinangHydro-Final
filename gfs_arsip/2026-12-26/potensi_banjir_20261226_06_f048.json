@@ -1,0 +1,21 @@
+{
+  "layer": "potensi_banjir",
+  "kind": "scalar",
+  "model": "GFS",
+  "level": "surface",
+  "run_time": "2026-12-26T06:00:00Z",
+  "forecast_step_hours": 48,
+  "valid_time": "2026-12-28T06:00:00Z",
+  "bounds": [
+    94.0,
+    -6.5,
+    107.0,
+    6.5
+  ],
+  "width": 651,
+  "height": 651,
+  "units": "%",
+  "preview_image": "potensi_banjir_20261226_06_f048_preview.webp",
+  "value_max": 0.96,
+  "rain_24h_max": 117.8
+}

@@ -1,0 +1,27 @@
+{
+  "layer": "wind_surface",
+  "kind": "vector",
+  "model": "GFS",
+  "level": "surface",
+  "run_time": "2026-12-23T06:00:00Z",
+  "forecast_step_hours": 18,
+  "valid_time": "2026-12-24T00:00:00Z",
+  "bounds": [
+    94.0,
+    -6.5,
+    107.0,
+    6.5
+  ],
+  "width": 53,
+  "height": 53,
+  "unscale": [
+    -40.0,
+    40.0
+  ],
+  "units": "m/s",
+  "data_image": "wind_surface_20261223_06_f018.png",
+  "preview_image": "wind_surface_20261223_06_f018_preview.webp",
+  "velocity_json": "wind_surface_20261223_06_f018_velocity.json",
+  "speed_ms_max": 10.8,
+  "speed_knots_max": 21.0
+}

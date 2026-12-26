@@ -1,0 +1,20 @@
+{
+  "layer": "rain_surface",
+  "kind": "scalar",
+  "model": "GFS",
+  "level": "surface",
+  "run_time": "2026-12-26T06:00:00Z",
+  "forecast_step_hours": 75,
+  "valid_time": "2026-12-29T09:00:00Z",
+  "bounds": [
+    94.0,
+    -6.5,
+    107.0,
+    6.5
+  ],
+  "width": 53,
+  "height": 53,
+  "units": "mm/jam",
+  "preview_image": "rain_surface_20261226_06_f075_preview.webp",
+  "value_max": 3.7
+}

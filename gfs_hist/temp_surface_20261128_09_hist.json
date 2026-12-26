@@ -1,0 +1,20 @@
+{
+  "layer": "temp_surface",
+  "kind": "scalar",
+  "model": "GFS",
+  "level": "surface",
+  "run_time": "2026-11-28T09:00:00Z",
+  "forecast_step_hours": 0,
+  "valid_time": "2026-11-28T09:00:00Z",
+  "bounds": [
+    94.0,
+    -6.5,
+    107.0,
+    6.5
+  ],
+  "width": 53,
+  "height": 53,
+  "units": "\u00b0C",
+  "preview_image": "temp_surface_20261128_09_hist_preview.webp",
+  "value_max": 31.43
+}
