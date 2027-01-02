@@ -1,0 +1,1143 @@
+{
+  "generated_at": "2026-12-31T13:06:34Z",
+  "model": "GFS",
+  "run_time": "2026-12-31T06:00:00Z",
+  "region": {
+    "bounds": [
+      94.0,
+      -6.5,
+      107.0,
+      6.5
+    ],
+    "view_core": [
+      98.4,
+      -3.6,
+      102.0,
+      1.0
+    ]
+  },
+  "layers": {
+    "potensi_banjir": {
+      "kind": "scalar",
+      "level": "surface",
+      "units": "%",
+      "frames": [
+        {
+          "valid_time": "2026-12-31T06:00:00Z",
+          "forecast_step_hours": 0,
+          "preview_image": "potensi_banjir_20261231_06_f000_preview.webp",
+          "value_max": 0.0
+        },
+        {
+          "valid_time": "2026-12-31T09:00:00Z",
+          "forecast_step_hours": 3,
+          "preview_image": "potensi_banjir_20261231_06_f003_preview.webp",
+          "value_max": 0.42
+        },
+        {
+          "valid_time": "2026-12-31T12:00:00Z",
+          "forecast_step_hours": 6,
+          "preview_image": "potensi_banjir_20261231_06_f006_preview.webp",
+          "value_max": 42.54
+        },
+        {
+          "valid_time": "2026-12-31T15:00:00Z",
+          "forecast_step_hours": 9,
+          "preview_image": "potensi_banjir_20261231_06_f009_preview.webp",
+          "value_max": 79.35
+        },
+        {
+          "valid_time": "2026-12-31T18:00:00Z",
+          "forecast_step_hours": 12,
+          "preview_image": "potensi_banjir_20261231_06_f012_preview.webp",
+          "value_max": 86.39
+        },
+        {
+          "valid_time": "2026-12-31T21:00:00Z",
+          "forecast_step_hours": 15,
+          "preview_image": "potensi_banjir_20261231_06_f015_preview.webp",
+          "value_max": 98.58
+        },
+        {
+          "valid_time": "2027-01-01T00:00:00Z",
+          "forecast_step_hours": 18,
+          "preview_image": "potensi_banjir_20261231_06_f018_preview.webp",
+          "value_max": 99.0
+        },
+        {
+          "valid_time": "2027-01-01T03:00:00Z",
+          "forecast_step_hours": 21,
+          "preview_image": "potensi_banjir_20261231_06_f021_preview.webp",
+          "value_max": 99.09
+        },
+        {
+          "valid_time": "2027-01-01T06:00:00Z",
+          "forecast_step_hours": 24,
+          "preview_image": "potensi_banjir_20261231_06_f024_preview.webp",
+          "value_max": 97.5
+        },
+        {
+          "valid_time": "2027-01-01T09:00:00Z",
+          "forecast_step_hours": 27,
+          "preview_image": "potensi_banjir_20261231_06_f027_preview.webp",
+          "value_max": 93.73
+        },
+        {
+          "valid_time": "2027-01-01T12:00:00Z",
+          "forecast_step_hours": 30,
+          "preview_image": "potensi_banjir_20261231_06_f030_preview.webp",
+          "value_max": 88.11
+        },
+        {
+          "valid_time": "2027-01-01T15:00:00Z",
+          "forecast_step_hours": 33,
+          "preview_image": "potensi_banjir_20261231_06_f033_preview.webp",
+          "value_max": 62.6
+        },
+        {
+          "valid_time": "2027-01-01T18:00:00Z",
+          "forecast_step_hours": 36,
+          "preview_image": "potensi_banjir_20261231_06_f036_preview.webp",
+          "value_max": 38.33
+        },
+        {
+          "valid_time": "2027-01-01T21:00:00Z",
+          "forecast_step_hours": 39,
+          "preview_image": "potensi_banjir_20261231_06_f039_preview.webp",
+          "value_max": 0.0
+        },
+        {
+          "valid_time": "2027-01-02T00:00:00Z",
+          "forecast_step_hours": 42,
+          "preview_image": "potensi_banjir_20261231_06_f042_preview.webp",
+          "value_max": 0.0
+        },
+        {
+          "valid_time": "2027-01-02T03:00:00Z",
+          "forecast_step_hours": 45,
+          "preview_image": "potensi_banjir_20261231_06_f045_preview.webp",
+          "value_max": 0.0
+        },
+        {
+          "valid_time": "2027-01-02T06:00:00Z",
+          "forecast_step_hours": 48,
+          "preview_image": "potensi_banjir_20261231_06_f048_preview.webp",
+          "value_max": 0.0
+        },
+        {
+          "valid_time": "2027-01-02T09:00:00Z",
+          "forecast_step_hours": 51,
+          "preview_image": "potensi_banjir_20261231_06_f051_preview.webp",
+          "value_max": 0.0
+        },
+        {
+          "valid_time": "2027-01-02T12:00:00Z",
+          "forecast_step_hours": 54,
+          "preview_image": "potensi_banjir_20261231_06_f054_preview.webp",
+          "value_max": 0.0
+        },
+        {
+          "valid_time": "2027-01-02T15:00:00Z",
+          "forecast_step_hours": 57,
+          "preview_image": "potensi_banjir_20261231_06_f057_preview.webp",
+          "value_max": 5.77
+        },
+        {
+          "valid_time": "2027-01-02T18:00:00Z",
+          "forecast_step_hours": 60,
+          "preview_image": "potensi_banjir_20261231_06_f060_preview.webp",
+          "value_max": 7.04
+        },
+        {
+          "valid_time": "2027-01-02T21:00:00Z",
+          "forecast_step_hours": 63,
+          "preview_image": "potensi_banjir_20261231_06_f063_preview.webp",
+          "value_max": 7.06
+        },
+        {
+          "valid_time": "2027-01-03T00:00:00Z",
+          "forecast_step_hours": 66,
+          "preview_image": "potensi_banjir_20261231_06_f066_preview.webp",
+          "value_max": 7.06
+        },
+        {
+          "valid_time": "2027-01-03T03:00:00Z",
+          "forecast_step_hours": 69,
+          "preview_image": "potensi_banjir_20261231_06_f069_preview.webp",
+          "value_max": 7.06
+        },
+        {
+          "valid_time": "2027-01-03T06:00:00Z",
+          "forecast_step_hours": 72,
+          "preview_image": "potensi_banjir_20261231_06_f072_preview.webp",
+          "value_max": 3.23
+        },
+        {
+          "valid_time": "2027-01-03T09:00:00Z",
+          "forecast_step_hours": 75,
+          "preview_image": "potensi_banjir_20261231_06_f075_preview.webp",
+          "value_max": 0.41
+        },
+        {
+          "valid_time": "2027-01-03T12:00:00Z",
+          "forecast_step_hours": 78,
+          "preview_image": "potensi_banjir_20261231_06_f078_preview.webp",
+          "value_max": 0.0
+        },
+        {
+          "valid_time": "2027-01-03T15:00:00Z",
+          "forecast_step_hours": 81,
+          "preview_image": "potensi_banjir_20261231_06_f081_preview.webp",
+          "value_max": 0.0
+        },
+        {
+          "valid_time": "2027-01-03T18:00:00Z",
+          "forecast_step_hours": 84,
+          "preview_image": "potensi_banjir_20261231_06_f084_preview.webp",
+          "value_max": 0.0
+        },
+        {
+          "valid_time": "2027-01-03T21:00:00Z",
+          "forecast_step_hours": 87,
+          "preview_image": "potensi_banjir_20261231_06_f087_preview.webp",
+          "value_max": 0.0
+        },
+        {
+          "valid_time": "2027-01-04T00:00:00Z",
+          "forecast_step_hours": 90,
+          "preview_image": "potensi_banjir_20261231_06_f090_preview.webp",
+          "value_max": 0.0
+        },
+        {
+          "valid_time": "2027-01-04T03:00:00Z",
+          "forecast_step_hours": 93,
+          "preview_image": "potensi_banjir_20261231_06_f093_preview.webp",
+          "value_max": 0.0
+        },
+        {
+          "valid_time": "2027-01-04T06:00:00Z",
+          "forecast_step_hours": 96,
+          "preview_image": "potensi_banjir_20261231_06_f096_preview.webp",
+          "value_max": 0.0
+        }
+      ]
+    },
+    "kerentanan_medan": {
+      "kind": "scalar",
+      "level": "surface",
+      "units": "%",
+      "frames": [
+        {
+          "valid_time": "2026-12-31T06:00:00Z",
+          "forecast_step_hours": 0,
+          "preview_image": "kerentanan_medan_20261231_06_static_preview.webp",
+          "value_max": 100.0
+        },
+        {
+          "valid_time": "2026-12-31T09:00:00Z",
+          "forecast_step_hours": 3,
+          "preview_image": "kerentanan_medan_20261231_06_static_preview.webp",
+          "value_max": 100.0
+        },
+        {
+          "valid_time": "2026-12-31T12:00:00Z",
+          "forecast_step_hours": 6,
+          "preview_image": "kerentanan_medan_20261231_06_static_preview.webp",
+          "value_max": 100.0
+        },
+        {
+          "valid_time": "2026-12-31T15:00:00Z",
+          "forecast_step_hours": 9,
+          "preview_image": "kerentanan_medan_20261231_06_static_preview.webp",
+          "value_max": 100.0
+        },
+        {
+          "valid_time": "2026-12-31T18:00:00Z",
+          "forecast_step_hours": 12,
+          "preview_image": "kerentanan_medan_20261231_06_static_preview.webp",
+          "value_max": 100.0
+        },
+        {
+          "valid_time": "2026-12-31T21:00:00Z",
+          "forecast_step_hours": 15,
+          "preview_image": "kerentanan_medan_20261231_06_static_preview.webp",
+          "value_max": 100.0
+        },
+        {
+          "valid_time": "2027-01-01T00:00:00Z",
+          "forecast_step_hours": 18,
+          "preview_image": "kerentanan_medan_20261231_06_static_preview.webp",
+          "value_max": 100.0
+        },
+        {
+          "valid_time": "2027-01-01T03:00:00Z",
+          "forecast_step_hours": 21,
+          "preview_image": "kerentanan_medan_20261231_06_static_preview.webp",
+          "value_max": 100.0
+        },
+        {
+          "valid_time": "2027-01-01T06:00:00Z",
+          "forecast_step_hours": 24,
+          "preview_image": "kerentanan_medan_20261231_06_static_preview.webp",
+          "value_max": 100.0
+        },
+        {
+          "valid_time": "2027-01-01T09:00:00Z",
+          "forecast_step_hours": 27,
+          "preview_image": "kerentanan_medan_20261231_06_static_preview.webp",
+          "value_max": 100.0
+        },
+        {
+          "valid_time": "2027-01-01T12:00:00Z",
+          "forecast_step_hours": 30,
+          "preview_image": "kerentanan_medan_20261231_06_static_preview.webp",
+          "value_max": 100.0
+        },
+        {
+          "valid_time": "2027-01-01T15:00:00Z",
+          "forecast_step_hours": 33,
+          "preview_image": "kerentanan_medan_20261231_06_static_preview.webp",
+          "value_max": 100.0
+        },
+        {
+          "valid_time": "2027-01-01T18:00:00Z",
+          "forecast_step_hours": 36,
+          "preview_image": "kerentanan_medan_20261231_06_static_preview.webp",
+          "value_max": 100.0
+        },
+        {
+          "valid_time": "2027-01-01T21:00:00Z",
+          "forecast_step_hours": 39,
+          "preview_image": "kerentanan_medan_20261231_06_static_preview.webp",
+          "value_max": 100.0
+        },
+        {
+          "valid_time": "2027-01-02T00:00:00Z",
+          "forecast_step_hours": 42,
+          "preview_image": "kerentanan_medan_20261231_06_static_preview.webp",
+          "value_max": 100.0
+        },
+        {
+          "valid_time": "2027-01-02T03:00:00Z",
+          "forecast_step_hours": 45,
+          "preview_image": "kerentanan_medan_20261231_06_static_preview.webp",
+          "value_max": 100.0
+        },
+        {
+          "valid_time": "2027-01-02T06:00:00Z",
+          "forecast_step_hours": 48,
+          "preview_image": "kerentanan_medan_20261231_06_static_preview.webp",
+          "value_max": 100.0
+        },
+        {
+          "valid_time": "2027-01-02T09:00:00Z",
+          "forecast_step_hours": 51,
+          "preview_image": "kerentanan_medan_20261231_06_static_preview.webp",
+          "value_max": 100.0
+        },
+        {
+          "valid_time": "2027-01-02T12:00:00Z",
+          "forecast_step_hours": 54,
+          "preview_image": "kerentanan_medan_20261231_06_static_preview.webp",
+          "value_max": 100.0
+        },
+        {
+          "valid_time": "2027-01-02T15:00:00Z",
+          "forecast_step_hours": 57,
+          "preview_image": "kerentanan_medan_20261231_06_static_preview.webp",
+          "value_max": 100.0
+        },
+        {
+          "valid_time": "2027-01-02T18:00:00Z",
+          "forecast_step_hours": 60,
+          "preview_image": "kerentanan_medan_20261231_06_static_preview.webp",
+          "value_max": 100.0
+        },
+        {
+          "valid_time": "2027-01-02T21:00:00Z",
+          "forecast_step_hours": 63,
+          "preview_image": "kerentanan_medan_20261231_06_static_preview.webp",
+          "value_max": 100.0
+        },
+        {
+          "valid_time": "2027-01-03T00:00:00Z",
+          "forecast_step_hours": 66,
+          "preview_image": "kerentanan_medan_20261231_06_static_preview.webp",
+          "value_max": 100.0
+        },
+        {
+          "valid_time": "2027-01-03T03:00:00Z",
+          "forecast_step_hours": 69,
+          "preview_image": "kerentanan_medan_20261231_06_static_preview.webp",
+          "value_max": 100.0
+        },
+        {
+          "valid_time": "2027-01-03T06:00:00Z",
+          "forecast_step_hours": 72,
+          "preview_image": "kerentanan_medan_20261231_06_static_preview.webp",
+          "value_max": 100.0
+        },
+        {
+          "valid_time": "2027-01-03T09:00:00Z",
+          "forecast_step_hours": 75,
+          "preview_image": "kerentanan_medan_20261231_06_static_preview.webp",
+          "value_max": 100.0
+        },
+        {
+          "valid_time": "2027-01-03T12:00:00Z",
+          "forecast_step_hours": 78,
+          "preview_image": "kerentanan_medan_20261231_06_static_preview.webp",
+          "value_max": 100.0
+        },
+        {
+          "valid_time": "2027-01-03T15:00:00Z",
+          "forecast_step_hours": 81,
+          "preview_image": "kerentanan_medan_20261231_06_static_preview.webp",
+          "value_max": 100.0
+        },
+        {
+          "valid_time": "2027-01-03T18:00:00Z",
+          "forecast_step_hours": 84,
+          "preview_image": "kerentanan_medan_20261231_06_static_preview.webp",
+          "value_max": 100.0
+        },
+        {
+          "valid_time": "2027-01-03T21:00:00Z",
+          "forecast_step_hours": 87,
+          "preview_image": "kerentanan_medan_20261231_06_static_preview.webp",
+          "value_max": 100.0
+        },
+        {
+          "valid_time": "2027-01-04T00:00:00Z",
+          "forecast_step_hours": 90,
+          "preview_image": "kerentanan_medan_20261231_06_static_preview.webp",
+          "value_max": 100.0
+        },
+        {
+          "valid_time": "2027-01-04T03:00:00Z",
+          "forecast_step_hours": 93,
+          "preview_image": "kerentanan_medan_20261231_06_static_preview.webp",
+          "value_max": 100.0
+        },
+        {
+          "valid_time": "2027-01-04T06:00:00Z",
+          "forecast_step_hours": 96,
+          "preview_image": "kerentanan_medan_20261231_06_static_preview.webp",
+          "value_max": 100.0
+        }
+      ]
+    },
+    "wind_surface": {
+      "kind": "vector",
+      "level": "surface",
+      "units": "m/s",
+      "frames": [
+        {
+          "valid_time": "2026-12-31T06:00:00Z",
+          "forecast_step_hours": 0,
+          "preview_image": "wind_surface_20261231_06_f000_preview.webp",
+          "data_image": "wind_surface_20261231_06_f000.png",
+          "velocity_json": "wind_surface_20261231_06_f000_velocity.json",
+          "speed_knots_max": 18.3
+        },
+        {
+          "valid_time": "2026-12-31T09:00:00Z",
+          "forecast_step_hours": 3,
+          "preview_image": "wind_surface_20261231_06_f003_preview.webp",
+          "data_image": "wind_surface_20261231_06_f003.png",
+          "velocity_json": "wind_surface_20261231_06_f003_velocity.json",
+          "speed_knots_max": 21.3
+        },
+        {
+          "valid_time": "2026-12-31T12:00:00Z",
+          "forecast_step_hours": 6,
+          "preview_image": "wind_surface_20261231_06_f006_preview.webp",
+          "data_image": "wind_surface_20261231_06_f006.png",
+          "velocity_json": "wind_surface_20261231_06_f006_velocity.json",
+          "speed_knots_max": 20.6
+        },
+        {
+          "valid_time": "2026-12-31T15:00:00Z",
+          "forecast_step_hours": 9,
+          "preview_image": "wind_surface_20261231_06_f009_preview.webp",
+          "data_image": "wind_surface_20261231_06_f009.png",
+          "velocity_json": "wind_surface_20261231_06_f009_velocity.json",
+          "speed_knots_max": 18.9
+        },
+        {
+          "valid_time": "2026-12-31T18:00:00Z",
+          "forecast_step_hours": 12,
+          "preview_image": "wind_surface_20261231_06_f012_preview.webp",
+          "data_image": "wind_surface_20261231_06_f012.png",
+          "velocity_json": "wind_surface_20261231_06_f012_velocity.json",
+          "speed_knots_max": 19.0
+        },
+        {
+          "valid_time": "2026-12-31T21:00:00Z",
+          "forecast_step_hours": 15,
+          "preview_image": "wind_surface_20261231_06_f015_preview.webp",
+          "data_image": "wind_surface_20261231_06_f015.png",
+          "velocity_json": "wind_surface_20261231_06_f015_velocity.json",
+          "speed_knots_max": 20.5
+        },
+        {
+          "valid_time": "2027-01-01T00:00:00Z",
+          "forecast_step_hours": 18,
+          "preview_image": "wind_surface_20261231_06_f018_preview.webp",
+          "data_image": "wind_surface_20261231_06_f018.png",
+          "velocity_json": "wind_surface_20261231_06_f018_velocity.json",
+          "speed_knots_max": 24.6
+        },
+        {
+          "valid_time": "2027-01-01T03:00:00Z",
+          "forecast_step_hours": 21,
+          "preview_image": "wind_surface_20261231_06_f021_preview.webp",
+          "data_image": "wind_surface_20261231_06_f021.png",
+          "velocity_json": "wind_surface_20261231_06_f021_velocity.json",
+          "speed_knots_max": 26.9
+        },
+        {
+          "valid_time": "2027-01-01T06:00:00Z",
+          "forecast_step_hours": 24,
+          "preview_image": "wind_surface_20261231_06_f024_preview.webp",
+          "data_image": "wind_surface_20261231_06_f024.png",
+          "velocity_json": "wind_surface_20261231_06_f024_velocity.json",
+          "speed_knots_max": 28.1
+        },
+        {
+          "valid_time": "2027-01-01T09:00:00Z",
+          "forecast_step_hours": 27,
+          "preview_image": "wind_surface_20261231_06_f027_preview.webp",
+          "data_image": "wind_surface_20261231_06_f027.png",
+          "velocity_json": "wind_surface_20261231_06_f027_velocity.json",
+          "speed_knots_max": 28.6
+        },
+        {
+          "valid_time": "2027-01-01T12:00:00Z",
+          "forecast_step_hours": 30,
+          "preview_image": "wind_surface_20261231_06_f030_preview.webp",
+          "data_image": "wind_surface_20261231_06_f030.png",
+          "velocity_json": "wind_surface_20261231_06_f030_velocity.json",
+          "speed_knots_max": 26.1
+        },
+        {
+          "valid_time": "2027-01-01T15:00:00Z",
+          "forecast_step_hours": 33,
+          "preview_image": "wind_surface_20261231_06_f033_preview.webp",
+          "data_image": "wind_surface_20261231_06_f033.png",
+          "velocity_json": "wind_surface_20261231_06_f033_velocity.json",
+          "speed_knots_max": 22.7
+        },
+        {
+          "valid_time": "2027-01-01T18:00:00Z",
+          "forecast_step_hours": 36,
+          "preview_image": "wind_surface_20261231_06_f036_preview.webp",
+          "data_image": "wind_surface_20261231_06_f036.png",
+          "velocity_json": "wind_surface_20261231_06_f036_velocity.json",
+          "speed_knots_max": 19.3
+        },
+        {
+          "valid_time": "2027-01-01T21:00:00Z",
+          "forecast_step_hours": 39,
+          "preview_image": "wind_surface_20261231_06_f039_preview.webp",
+          "data_image": "wind_surface_20261231_06_f039.png",
+          "velocity_json": "wind_surface_20261231_06_f039_velocity.json",
+          "speed_knots_max": 20.3
+        },
+        {
+          "valid_time": "2027-01-02T00:00:00Z",
+          "forecast_step_hours": 42,
+          "preview_image": "wind_surface_20261231_06_f042_preview.webp",
+          "data_image": "wind_surface_20261231_06_f042.png",
+          "velocity_json": "wind_surface_20261231_06_f042_velocity.json",
+          "speed_knots_max": 21.3
+        },
+        {
+          "valid_time": "2027-01-02T03:00:00Z",
+          "forecast_step_hours": 45,
+          "preview_image": "wind_surface_20261231_06_f045_preview.webp",
+          "data_image": "wind_surface_20261231_06_f045.png",
+          "velocity_json": "wind_surface_20261231_06_f045_velocity.json",
+          "speed_knots_max": 24.3
+        },
+        {
+          "valid_time": "2027-01-02T06:00:00Z",
+          "forecast_step_hours": 48,
+          "preview_image": "wind_surface_20261231_06_f048_preview.webp",
+          "data_image": "wind_surface_20261231_06_f048.png",
+          "velocity_json": "wind_surface_20261231_06_f048_velocity.json",
+          "speed_knots_max": 21.9
+        },
+        {
+          "valid_time": "2027-01-02T09:00:00Z",
+          "forecast_step_hours": 51,
+          "preview_image": "wind_surface_20261231_06_f051_preview.webp",
+          "data_image": "wind_surface_20261231_06_f051.png",
+          "velocity_json": "wind_surface_20261231_06_f051_velocity.json",
+          "speed_knots_max": 19.3
+        },
+        {
+          "valid_time": "2027-01-02T12:00:00Z",
+          "forecast_step_hours": 54,
+          "preview_image": "wind_surface_20261231_06_f054_preview.webp",
+          "data_image": "wind_surface_20261231_06_f054.png",
+          "velocity_json": "wind_surface_20261231_06_f054_velocity.json",
+          "speed_knots_max": 21.4
+        },
+        {
+          "valid_time": "2027-01-02T15:00:00Z",
+          "forecast_step_hours": 57,
+          "preview_image": "wind_surface_20261231_06_f057_preview.webp",
+          "data_image": "wind_surface_20261231_06_f057.png",
+          "velocity_json": "wind_surface_20261231_06_f057_velocity.json",
+          "speed_knots_max": 22.9
+        },
+        {
+          "valid_time": "2027-01-02T18:00:00Z",
+          "forecast_step_hours": 60,
+          "preview_image": "wind_surface_20261231_06_f060_preview.webp",
+          "data_image": "wind_surface_20261231_06_f060.png",
+          "velocity_json": "wind_surface_20261231_06_f060_velocity.json",
+          "speed_knots_max": 22.2
+        },
+        {
+          "valid_time": "2027-01-02T21:00:00Z",
+          "forecast_step_hours": 63,
+          "preview_image": "wind_surface_20261231_06_f063_preview.webp",
+          "data_image": "wind_surface_20261231_06_f063.png",
+          "velocity_json": "wind_surface_20261231_06_f063_velocity.json",
+          "speed_knots_max": 20.9
+        },
+        {
+          "valid_time": "2027-01-03T00:00:00Z",
+          "forecast_step_hours": 66,
+          "preview_image": "wind_surface_20261231_06_f066_preview.webp",
+          "data_image": "wind_surface_20261231_06_f066.png",
+          "velocity_json": "wind_surface_20261231_06_f066_velocity.json",
+          "speed_knots_max": 20.1
+        },
+        {
+          "valid_time": "2027-01-03T03:00:00Z",
+          "forecast_step_hours": 69,
+          "preview_image": "wind_surface_20261231_06_f069_preview.webp",
+          "data_image": "wind_surface_20261231_06_f069.png",
+          "velocity_json": "wind_surface_20261231_06_f069_velocity.json",
+          "speed_knots_max": 20.5
+        },
+        {
+          "valid_time": "2027-01-03T06:00:00Z",
+          "forecast_step_hours": 72,
+          "preview_image": "wind_surface_20261231_06_f072_preview.webp",
+          "data_image": "wind_surface_20261231_06_f072.png",
+          "velocity_json": "wind_surface_20261231_06_f072_velocity.json",
+          "speed_knots_max": 20.6
+        },
+        {
+          "valid_time": "2027-01-03T09:00:00Z",
+          "forecast_step_hours": 75,
+          "preview_image": "wind_surface_20261231_06_f075_preview.webp",
+          "data_image": "wind_surface_20261231_06_f075.png",
+          "velocity_json": "wind_surface_20261231_06_f075_velocity.json",
+          "speed_knots_max": 22.2
+        },
+        {
+          "valid_time": "2027-01-03T12:00:00Z",
+          "forecast_step_hours": 78,
+          "preview_image": "wind_surface_20261231_06_f078_preview.webp",
+          "data_image": "wind_surface_20261231_06_f078.png",
+          "velocity_json": "wind_surface_20261231_06_f078_velocity.json",
+          "speed_knots_max": 22.1
+        },
+        {
+          "valid_time": "2027-01-03T15:00:00Z",
+          "forecast_step_hours": 81,
+          "preview_image": "wind_surface_20261231_06_f081_preview.webp",
+          "data_image": "wind_surface_20261231_06_f081.png",
+          "velocity_json": "wind_surface_20261231_06_f081_velocity.json",
+          "speed_knots_max": 20.6
+        },
+        {
+          "valid_time": "2027-01-03T18:00:00Z",
+          "forecast_step_hours": 84,
+          "preview_image": "wind_surface_20261231_06_f084_preview.webp",
+          "data_image": "wind_surface_20261231_06_f084.png",
+          "velocity_json": "wind_surface_20261231_06_f084_velocity.json",
+          "speed_knots_max": 19.9
+        },
+        {
+          "valid_time": "2027-01-03T21:00:00Z",
+          "forecast_step_hours": 87,
+          "preview_image": "wind_surface_20261231_06_f087_preview.webp",
+          "data_image": "wind_surface_20261231_06_f087.png",
+          "velocity_json": "wind_surface_20261231_06_f087_velocity.json",
+          "speed_knots_max": 19.7
+        },
+        {
+          "valid_time": "2027-01-04T00:00:00Z",
+          "forecast_step_hours": 90,
+          "preview_image": "wind_surface_20261231_06_f090_preview.webp",
+          "data_image": "wind_surface_20261231_06_f090.png",
+          "velocity_json": "wind_surface_20261231_06_f090_velocity.json",
+          "speed_knots_max": 18.7
+        },
+        {
+          "valid_time": "2027-01-04T03:00:00Z",
+          "forecast_step_hours": 93,
+          "preview_image": "wind_surface_20261231_06_f093_preview.webp",
+          "data_image": "wind_surface_20261231_06_f093.png",
+          "velocity_json": "wind_surface_20261231_06_f093_velocity.json",
+          "speed_knots_max": 18.4
+        },
+        {
+          "valid_time": "2027-01-04T06:00:00Z",
+          "forecast_step_hours": 96,
+          "preview_image": "wind_surface_20261231_06_f096_preview.webp",
+          "data_image": "wind_surface_20261231_06_f096.png",
+          "velocity_json": "wind_surface_20261231_06_f096_velocity.json",
+          "speed_knots_max": 18.6
+        }
+      ],
+      "unscale": [
+        -40.0,
+        40.0
+      ]
+    },
+    "rain_surface": {
+      "kind": "scalar",
+      "level": "surface",
+      "units": "mm/jam",
+      "frames": [
+        {
+          "valid_time": "2026-12-31T06:00:00Z",
+          "forecast_step_hours": 0,
+          "preview_image": "rain_surface_20261231_06_f000_preview.webp",
+          "value_max": 9.67
+        },
+        {
+          "valid_time": "2026-12-31T09:00:00Z",
+          "forecast_step_hours": 3,
+          "preview_image": "rain_surface_20261231_06_f003_preview.webp",
+          "value_max": 16.87
+        },
+        {
+          "valid_time": "2026-12-31T12:00:00Z",
+          "forecast_step_hours": 6,
+          "preview_image": "rain_surface_20261231_06_f006_preview.webp",
+          "value_max": 39.48
+        },
+        {
+          "valid_time": "2026-12-31T15:00:00Z",
+          "forecast_step_hours": 9,
+          "preview_image": "rain_surface_20261231_06_f009_preview.webp",
+          "value_max": 48.28
+        },
+        {
+          "valid_time": "2026-12-31T18:00:00Z",
+          "forecast_step_hours": 12,
+          "preview_image": "rain_surface_20261231_06_f012_preview.webp",
+          "value_max": 36.51
+        },
+        {
+          "valid_time": "2026-12-31T21:00:00Z",
+          "forecast_step_hours": 15,
+          "preview_image": "rain_surface_20261231_06_f015_preview.webp",
+          "value_max": 23.79
+        },
+        {
+          "valid_time": "2027-01-01T00:00:00Z",
+          "forecast_step_hours": 18,
+          "preview_image": "rain_surface_20261231_06_f018_preview.webp",
+          "value_max": 25.68
+        },
+        {
+          "valid_time": "2027-01-01T03:00:00Z",
+          "forecast_step_hours": 21,
+          "preview_image": "rain_surface_20261231_06_f021_preview.webp",
+          "value_max": 41.0
+        },
+        {
+          "valid_time": "2027-01-01T06:00:00Z",
+          "forecast_step_hours": 24,
+          "preview_image": "rain_surface_20261231_06_f024_preview.webp",
+          "value_max": 39.49
+        },
+        {
+          "valid_time": "2027-01-01T09:00:00Z",
+          "forecast_step_hours": 27,
+          "preview_image": "rain_surface_20261231_06_f027_preview.webp",
+          "value_max": 38.5
+        },
+        {
+          "valid_time": "2027-01-01T12:00:00Z",
+          "forecast_step_hours": 30,
+          "preview_image": "rain_surface_20261231_06_f030_preview.webp",
+          "value_max": 30.25
+        },
+        {
+          "valid_time": "2027-01-01T15:00:00Z",
+          "forecast_step_hours": 33,
+          "preview_image": "rain_surface_20261231_06_f033_preview.webp",
+          "value_max": 14.37
+        },
+        {
+          "valid_time": "2027-01-01T18:00:00Z",
+          "forecast_step_hours": 36,
+          "preview_image": "rain_surface_20261231_06_f036_preview.webp",
+          "value_max": 4.29
+        },
+        {
+          "valid_time": "2027-01-01T21:00:00Z",
+          "forecast_step_hours": 39,
+          "preview_image": "rain_surface_20261231_06_f039_preview.webp",
+          "value_max": 4.8
+        },
+        {
+          "valid_time": "2027-01-02T00:00:00Z",
+          "forecast_step_hours": 42,
+          "preview_image": "rain_surface_20261231_06_f042_preview.webp",
+          "value_max": 4.12
+        },
+        {
+          "valid_time": "2027-01-02T03:00:00Z",
+          "forecast_step_hours": 45,
+          "preview_image": "rain_surface_20261231_06_f045_preview.webp",
+          "value_max": 4.71
+        },
+        {
+          "valid_time": "2027-01-02T06:00:00Z",
+          "forecast_step_hours": 48,
+          "preview_image": "rain_surface_20261231_06_f048_preview.webp",
+          "value_max": 5.12
+        },
+        {
+          "valid_time": "2027-01-02T09:00:00Z",
+          "forecast_step_hours": 51,
+          "preview_image": "rain_surface_20261231_06_f051_preview.webp",
+          "value_max": 5.3
+        },
+        {
+          "valid_time": "2027-01-02T12:00:00Z",
+          "forecast_step_hours": 54,
+          "preview_image": "rain_surface_20261231_06_f054_preview.webp",
+          "value_max": 10.88
+        },
+        {
+          "valid_time": "2027-01-02T15:00:00Z",
+          "forecast_step_hours": 57,
+          "preview_image": "rain_surface_20261231_06_f057_preview.webp",
+          "value_max": 19.83
+        },
+        {
+          "valid_time": "2027-01-02T18:00:00Z",
+          "forecast_step_hours": 60,
+          "preview_image": "rain_surface_20261231_06_f060_preview.webp",
+          "value_max": 6.38
+        },
+        {
+          "valid_time": "2027-01-02T21:00:00Z",
+          "forecast_step_hours": 63,
+          "preview_image": "rain_surface_20261231_06_f063_preview.webp",
+          "value_max": 7.37
+        },
+        {
+          "valid_time": "2027-01-03T00:00:00Z",
+          "forecast_step_hours": 66,
+          "preview_image": "rain_surface_20261231_06_f066_preview.webp",
+          "value_max": 3.69
+        },
+        {
+          "valid_time": "2027-01-03T03:00:00Z",
+          "forecast_step_hours": 69,
+          "preview_image": "rain_surface_20261231_06_f069_preview.webp",
+          "value_max": 3.28
+        },
+        {
+          "valid_time": "2027-01-03T06:00:00Z",
+          "forecast_step_hours": 72,
+          "preview_image": "rain_surface_20261231_06_f072_preview.webp",
+          "value_max": 2.74
+        },
+        {
+          "valid_time": "2027-01-03T09:00:00Z",
+          "forecast_step_hours": 75,
+          "preview_image": "rain_surface_20261231_06_f075_preview.webp",
+          "value_max": 5.07
+        },
+        {
+          "valid_time": "2027-01-03T12:00:00Z",
+          "forecast_step_hours": 78,
+          "preview_image": "rain_surface_20261231_06_f078_preview.webp",
+          "value_max": 38.87
+        },
+        {
+          "valid_time": "2027-01-03T15:00:00Z",
+          "forecast_step_hours": 81,
+          "preview_image": "rain_surface_20261231_06_f081_preview.webp",
+          "value_max": 3.93
+        },
+        {
+          "valid_time": "2027-01-03T18:00:00Z",
+          "forecast_step_hours": 84,
+          "preview_image": "rain_surface_20261231_06_f084_preview.webp",
+          "value_max": 4.04
+        },
+        {
+          "valid_time": "2027-01-03T21:00:00Z",
+          "forecast_step_hours": 87,
+          "preview_image": "rain_surface_20261231_06_f087_preview.webp",
+          "value_max": 4.16
+        },
+        {
+          "valid_time": "2027-01-04T00:00:00Z",
+          "forecast_step_hours": 90,
+          "preview_image": "rain_surface_20261231_06_f090_preview.webp",
+          "value_max": 3.14
+        },
+        {
+          "valid_time": "2027-01-04T03:00:00Z",
+          "forecast_step_hours": 93,
+          "preview_image": "rain_surface_20261231_06_f093_preview.webp",
+          "value_max": 3.4
+        },
+        {
+          "valid_time": "2027-01-04T06:00:00Z",
+          "forecast_step_hours": 96,
+          "preview_image": "rain_surface_20261231_06_f096_preview.webp",
+          "value_max": 3.3
+        }
+      ]
+    },
+    "rain_accum_surface": {
+      "kind": "scalar",
+      "level": "surface",
+      "units": "mm/hari",
+      "frames": [
+        {
+          "valid_time": "2027-01-01T00:00:00Z",
+          "forecast_step_hours": 18,
+          "preview_image": "rain_accum_surface_20261231_06_20270101_preview.webp",
+          "value_max": 237.09
+        },
+        {
+          "valid_time": "2027-01-02T00:00:00Z",
+          "forecast_step_hours": 42,
+          "preview_image": "rain_accum_surface_20261231_06_20270102_preview.webp",
+          "value_max": 69.87
+        },
+        {
+          "valid_time": "2027-01-03T00:00:00Z",
+          "forecast_step_hours": 66,
+          "preview_image": "rain_accum_surface_20261231_06_20270103_preview.webp",
+          "value_max": 133.09
+        }
+      ]
+    },
+    "temp_surface": {
+      "kind": "scalar",
+      "level": "surface",
+      "units": "\u00b0C",
+      "frames": [
+        {
+          "valid_time": "2026-12-31T06:00:00Z",
+          "forecast_step_hours": 0,
+          "preview_image": "temp_surface_20261231_06_f000_preview.webp",
+          "value_max": 35.61
+        },
+        {
+          "valid_time": "2026-12-31T09:00:00Z",
+          "forecast_step_hours": 3,
+          "preview_image": "temp_surface_20261231_06_f003_preview.webp",
+          "value_max": 34.83
+        },
+        {
+          "valid_time": "2026-12-31T12:00:00Z",
+          "forecast_step_hours": 6,
+          "preview_image": "temp_surface_20261231_06_f006_preview.webp",
+          "value_max": 32.31
+        },
+        {
+          "valid_time": "2026-12-31T15:00:00Z",
+          "forecast_step_hours": 9,
+          "preview_image": "temp_surface_20261231_06_f009_preview.webp",
+          "value_max": 30.56
+        },
+        {
+          "valid_time": "2026-12-31T18:00:00Z",
+          "forecast_step_hours": 12,
+          "preview_image": "temp_surface_20261231_06_f012_preview.webp",
+          "value_max": 29.12
+        },
+        {
+          "valid_time": "2026-12-31T21:00:00Z",
+          "forecast_step_hours": 15,
+          "preview_image": "temp_surface_20261231_06_f015_preview.webp",
+          "value_max": 29.03
+        },
+        {
+          "valid_time": "2027-01-01T00:00:00Z",
+          "forecast_step_hours": 18,
+          "preview_image": "temp_surface_20261231_06_f018_preview.webp",
+          "value_max": 28.94
+        },
+        {
+          "valid_time": "2027-01-01T03:00:00Z",
+          "forecast_step_hours": 21,
+          "preview_image": "temp_surface_20261231_06_f021_preview.webp",
+          "value_max": 32.39
+        },
+        {
+          "valid_time": "2027-01-01T06:00:00Z",
+          "forecast_step_hours": 24,
+          "preview_image": "temp_surface_20261231_06_f024_preview.webp",
+          "value_max": 35.34
+        },
+        {
+          "valid_time": "2027-01-01T09:00:00Z",
+          "forecast_step_hours": 27,
+          "preview_image": "temp_surface_20261231_06_f027_preview.webp",
+          "value_max": 33.98
+        },
+        {
+          "valid_time": "2027-01-01T12:00:00Z",
+          "forecast_step_hours": 30,
+          "preview_image": "temp_surface_20261231_06_f030_preview.webp",
+          "value_max": 31.48
+        },
+        {
+          "valid_time": "2027-01-01T15:00:00Z",
+          "forecast_step_hours": 33,
+          "preview_image": "temp_surface_20261231_06_f033_preview.webp",
+          "value_max": 30.05
+        },
+        {
+          "valid_time": "2027-01-01T18:00:00Z",
+          "forecast_step_hours": 36,
+          "preview_image": "temp_surface_20261231_06_f036_preview.webp",
+          "value_max": 29.17
+        },
+        {
+          "valid_time": "2027-01-01T21:00:00Z",
+          "forecast_step_hours": 39,
+          "preview_image": "temp_surface_20261231_06_f039_preview.webp",
+          "value_max": 29.05
+        },
+        {
+          "valid_time": "2027-01-02T00:00:00Z",
+          "forecast_step_hours": 42,
+          "preview_image": "temp_surface_20261231_06_f042_preview.webp",
+          "value_max": 28.93
+        },
+        {
+          "valid_time": "2027-01-02T03:00:00Z",
+          "forecast_step_hours": 45,
+          "preview_image": "temp_surface_20261231_06_f045_preview.webp",
+          "value_max": 32.3
+        },
+        {
+          "valid_time": "2027-01-02T06:00:00Z",
+          "forecast_step_hours": 48,
+          "preview_image": "temp_surface_20261231_06_f048_preview.webp",
+          "value_max": 35.34
+        },
+        {
+          "valid_time": "2027-01-02T09:00:00Z",
+          "forecast_step_hours": 51,
+          "preview_image": "temp_surface_20261231_06_f051_preview.webp",
+          "value_max": 34.47
+        },
+        {
+          "valid_time": "2027-01-02T12:00:00Z",
+          "forecast_step_hours": 54,
+          "preview_image": "temp_surface_20261231_06_f054_preview.webp",
+          "value_max": 29.8
+        },
+        {
+          "valid_time": "2027-01-02T15:00:00Z",
+          "forecast_step_hours": 57,
+          "preview_image": "temp_surface_20261231_06_f057_preview.webp",
+          "value_max": 29.49
+        },
+        {
+          "valid_time": "2027-01-02T18:00:00Z",
+          "forecast_step_hours": 60,
+          "preview_image": "temp_surface_20261231_06_f060_preview.webp",
+          "value_max": 29.23
+        },
+        {
+          "valid_time": "2027-01-02T21:00:00Z",
+          "forecast_step_hours": 63,
+          "preview_image": "temp_surface_20261231_06_f063_preview.webp",
+          "value_max": 29.09
+        },
+        {
+          "valid_time": "2027-01-03T00:00:00Z",
+          "forecast_step_hours": 66,
+          "preview_image": "temp_surface_20261231_06_f066_preview.webp",
+          "value_max": 29.0
+        },
+        {
+          "valid_time": "2027-01-03T03:00:00Z",
+          "forecast_step_hours": 69,
+          "preview_image": "temp_surface_20261231_06_f069_preview.webp",
+          "value_max": 31.91
+        },
+        {
+          "valid_time": "2027-01-03T06:00:00Z",
+          "forecast_step_hours": 72,
+          "preview_image": "temp_surface_20261231_06_f072_preview.webp",
+          "value_max": 34.33
+        },
+        {
+          "valid_time": "2027-01-03T09:00:00Z",
+          "forecast_step_hours": 75,
+          "preview_image": "temp_surface_20261231_06_f075_preview.webp",
+          "value_max": 33.11
+        },
+        {
+          "valid_time": "2027-01-03T12:00:00Z",
+          "forecast_step_hours": 78,
+          "preview_image": "temp_surface_20261231_06_f078_preview.webp",
+          "value_max": 30.29
+        },
+        {
+          "valid_time": "2027-01-03T15:00:00Z",
+          "forecast_step_hours": 81,
+          "preview_image": "temp_surface_20261231_06_f081_preview.webp",
+          "value_max": 29.58
+        },
+        {
+          "valid_time": "2027-01-03T18:00:00Z",
+          "forecast_step_hours": 84,
+          "preview_image": "temp_surface_20261231_06_f084_preview.webp",
+          "value_max": 29.2
+        },
+        {
+          "valid_time": "2027-01-03T21:00:00Z",
+          "forecast_step_hours": 87,
+          "preview_image": "temp_surface_20261231_06_f087_preview.webp",
+          "value_max": 28.91
+        },
+        {
+          "valid_time": "2027-01-04T00:00:00Z",
+          "forecast_step_hours": 90,
+          "preview_image": "temp_surface_20261231_06_f090_preview.webp",
+          "value_max": 28.91
+        },
+        {
+          "valid_time": "2027-01-04T03:00:00Z",
+          "forecast_step_hours": 93,
+          "preview_image": "temp_surface_20261231_06_f093_preview.webp",
+          "value_max": 32.21
+        },
+        {
+          "valid_time": "2027-01-04T06:00:00Z",
+          "forecast_step_hours": 96,
+          "preview_image": "temp_surface_20261231_06_f096_preview.webp",
+          "value_max": 35.57
+        }
+      ]
+    }
+  },
+  "arsip": true,
+  "arsip_date_wib": "2026-12-31"
+}
